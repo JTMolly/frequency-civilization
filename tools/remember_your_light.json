@@ -1,0 +1,316 @@
+{
+ "_readme": "記得你的光 section data. Edit, then run: python3 tools/remember_your_light.py && python3 tools/i18n/build.py",
+ "next_episode": {
+  "zh": "12/5（六）",
+  "en": "Sat, Dec 5"
+ },
+ "youtube_channel": "https://www.youtube.com/channel/UC30MMsk1JOc0gT3A_wP0_Vg",
+ "episodes": [
+  {
+   "no": 1,
+   "slug": "ep01",
+   "status": "published",
+   "youtube": "FjokniYU3DY",
+   "title": {
+    "zh": "艾蕾亞的燈塔",
+    "en": "Elariah's Lighthouse"
+   },
+   "line": {
+    "zh": "艾蕾亞的心裡，有一盞從來沒有熄過的燈。有一天，一位受傷的旅人，來到她的小屋前。",
+    "en": "Inside Elariah's heart, there was a lamp that had never gone out. One day, a wounded traveler came to her little cottage."
+   },
+   "cover": "assets/remember-your-light/ep01-cover.jpg",
+   "poster": "assets/remember-your-light/ep01-poster.jpg",
+   "subtitles": [
+    {
+     "zh": [
+      "在一個沒有人記得愛的星球上，",
+      "住著一個總是發光的小女孩。"
+     ],
+     "en": [
+      "On a planet where no one remembered love,",
+      "there lived a little girl who always glowed."
+     ]
+    },
+    {
+     "zh": [
+      "她叫艾蕾亞。"
+     ],
+     "en": [
+      "Her name was Elariah."
+     ]
+    },
+    {
+     "zh": [
+      "她不是最會說話的人，",
+      "也不是最會做事的人。"
+     ],
+     "en": [
+      "She wasn't the best with words,",
+      "or the best at getting things done."
+     ]
+    },
+    {
+     "zh": [
+      "可是她的心裡，",
+      "有一盞從來沒有熄過的燈。"
+     ],
+     "en": [
+      "But inside her heart,",
+      "there was a lamp that had never gone out."
+     ]
+    },
+    {
+     "zh": [
+      "那盞燈很小，光也很微弱，",
+      "有時被風吹得快要熄了。"
+     ],
+     "en": [
+      "The lamp was small and faint,",
+      "and sometimes the wind nearly blew it out."
+     ]
+    },
+    {
+     "zh": [
+      "可是每次有人靠近，",
+      "她的燈就會亮一點。"
+     ],
+     "en": [
+      "But whenever someone came near,",
+      "her lamp grew a little brighter."
+     ]
+    },
+    {
+     "zh": [
+      "她相信，只要還願意靠近光，",
+      "就一定還記得怎麼愛。"
+     ],
+     "en": [
+      "She believed those willing to come near the light",
+      "still remembered how to love."
+     ]
+    },
+    {
+     "zh": [
+      "有一天，一位受傷的旅人，",
+      "來到她的小屋前。"
+     ],
+     "en": [
+      "One day, a wounded traveler",
+      "came to her little cottage."
+     ]
+    },
+    {
+     "zh": [
+      "他好累，眼神也失去了光。",
+      "他說：「我什麼都不相信了。」"
+     ],
+     "en": [
+      "He was weary, the light gone from his eyes.",
+      "\"I don't believe in anything anymore.\""
+     ]
+    },
+    {
+     "zh": [
+      "艾蕾亞沒有回答，只請他坐下，",
+      "把燈放在他面前，小聲說："
+     ],
+     "en": [
+      "Elariah said nothing. She asked him to sit,",
+      "placed her lamp before him, and whispered:"
+     ]
+    },
+    {
+     "zh": [
+      "「你不用馬上相信光，",
+      "你只要讓它陪你一下就好。」"
+     ],
+     "en": [
+      "\"You don't have to believe in the light just yet.",
+      "Just let it stay with you for a while.\""
+     ]
+    },
+    {
+     "zh": [
+      "那天晚上，旅人睡得特別安穩。"
+     ],
+     "en": [
+      "That night, the traveler slept so peacefully."
+     ]
+    },
+    {
+     "zh": [
+      "那微弱的光，沒有逼他，",
+      "也沒有離開他。"
+     ],
+     "en": [
+      "The faint light never pushed him,",
+      "and never left his side."
+     ]
+    },
+    {
+     "zh": [
+      "只是靜靜地守在旁邊，像在說：",
+      "「你願意再相信一次嗎？」"
+     ],
+     "en": [
+      "It just stayed quietly by his side, as if asking:",
+      "\"Would you be willing to believe once more?\""
+     ]
+    },
+    {
+     "zh": [
+      "後來，旅人走了，",
+      "什麼也沒有留下。"
+     ],
+     "en": [
+      "Later, the traveler left,",
+      "leaving nothing behind."
+     ]
+    },
+    {
+     "zh": [
+      "幾天後，艾蕾亞在森林裡，",
+      "看見一盞剛亮起的小燈。"
+     ],
+     "en": [
+      "A few days later, in the forest,",
+      "Elariah saw a little lamp, newly lit."
+     ]
+    },
+    {
+     "zh": [
+      "那是她從來沒見過的燈。"
+     ],
+     "en": [
+      "It was a lamp she had never seen before."
+     ]
+    },
+    {
+     "zh": [
+      "她笑了。她知道，",
+      "那是旅人離開前，偷偷點起的。"
+     ],
+     "en": [
+      "She smiled. She knew",
+      "the traveler had lit it secretly before leaving."
+     ]
+    },
+    {
+     "zh": [
+      "這些年，她遇見了很多人。"
+     ],
+     "en": [
+      "Over the years, she met many people."
+     ]
+    },
+    {
+     "zh": [
+      "有人點燈，有人熄燈，",
+      "有人來了，又走了。"
+     ],
+     "en": [
+      "Some lit lamps, some put them out.",
+      "Some came, then went away."
+     ]
+    },
+    {
+     "zh": [
+      "但她一直相信，",
+      "光，會一盞一盞地傳下去。"
+     ],
+     "en": [
+      "But she always believed",
+      "the light would pass on, lamp by lamp."
+     ]
+    },
+    {
+     "zh": [
+      "她知道，",
+      "她不是來拯救誰的。"
+     ],
+     "en": [
+      "She knew",
+      "she hadn't come to save anyone."
+     ]
+    },
+    {
+     "zh": [
+      "她只是那個，",
+      "願意一直留著一盞燈",
+      "給晚歸靈魂的人。"
+     ],
+     "en": [
+      "She was simply someone",
+      "who would always leave a lamp burning",
+      "for souls coming home late."
+     ]
+    },
+    {
+     "zh": [
+      "你是那位旅人嗎？"
+     ],
+     "en": [
+      "Are you that traveler?"
+     ]
+    },
+    {
+     "zh": [
+      "不用馬上相信光，",
+      "只要在這裡，讓故事陪你一下就好。"
+     ],
+     "en": [
+      "You don't have to believe in the light just yet.",
+      "Just stay, and let the story sit with you a while."
+     ]
+    }
+   ],
+   "question": {
+    "zh": "你是那位旅人嗎？",
+    "en": "Are you that traveler?",
+    "by": {
+     "zh": "Molly・2026-11-22",
+     "en": "Molly · 2026-11-22 (translated from Chinese)"
+    }
+   },
+   "released": "2026/11/26",
+   "card_line": {
+    "zh": "為晚歸的人留一盞燈",
+    "en": "A lamp left on for those coming home late"
+   },
+   "quote": {
+    "zh": [
+     "「你不用馬上相信光，",
+     "你只要讓它陪你一下就好。」"
+    ],
+    "en": [
+     "\"You don't have to believe in the light just yet.",
+     "Just let it stay with you for a while.\""
+    ]
+   },
+   "poster_portrait": "assets/remember-your-light/ep01-cover.jpg"
+  },
+  {
+   "no": 2,
+   "slug": "ep02",
+   "status": "upcoming",
+   "title": {
+    "zh": "太早懂事的小隊長",
+    "en": "The Little Leader Who Grew Up Too Soon"
+   },
+   "card_line": {
+    "zh": "快見面了",
+    "en": "See you soon"
+   }
+  },
+  {
+   "no": 3,
+   "slug": "ep03",
+   "status": "drawing",
+   "card_line": {
+    "zh": "還在慢慢畫",
+    "en": "Still being drawn"
+   }
+  }
+ ]
+}

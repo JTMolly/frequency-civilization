@@ -22,6 +22,7 @@ LABELS = {  # 檔名: (繁中, 英文)
     'worldview.html': ('世界觀', 'Worldview'),
     'roots.html': ('語根系統', 'Root Codes'),
     'tests.html': ('語根測驗', 'Root Code Test'),
+    'remember-your-light.html': ('記得你的光', 'Remember Your Light'),
     'blog.html': ('部落格', 'Blog'),
     'resources.html': ('免費資源', 'Free Resources'),
     'glow.html': ('今日點燈', 'Daily Glow'),
@@ -30,7 +31,7 @@ LABELS = {  # 檔名: (繁中, 英文)
     'join.html': ('加入我們', 'Join us'),
 }
 BEFORE = ['about.html']                       # 世界觀之前
-AFTER = ['roots.html', 'tests.html', 'blog.html']   # 世界觀之後
+AFTER = ['roots.html', 'tests.html', 'remember-your-light.html', 'blog.html']   # 世界觀之後
 MORE = ['resources.html', 'glow.html', 'pair.html', 'updates.html']
 MORE_LABEL = ('更多', 'More')
 WV_ARIA = ('展開世界觀選單', 'Open the Worldview menu')
@@ -39,7 +40,9 @@ NAV_RE = re.compile(r'<div class="nav-links">.*?</div>', re.S)
 
 
 def cur_of(page):
-    """這一頁在選單裡亮哪一項：blog/ 底下的文章亮「部落格」，其他用檔名。"""
+    """這一頁在選單裡亮哪一項：blog/ 底下的文章亮「部落格」，remember-your-light/ 底下的集數亮「記得你的光」，其他用檔名。"""
+    if page.startswith('remember-your-light/'):
+        return 'remember-your-light.html'
     return 'blog.html' if page.startswith('blog/') else os.path.basename(page)
 
 

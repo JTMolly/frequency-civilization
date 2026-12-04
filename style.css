@@ -694,6 +694,8 @@ nav .nav-links .nav-wv.open .nav-sub{display:block}
   nav .nav-in{padding-top:8px;padding-bottom:6px}
   nav .logo{line-height:1.7;min-height:42px}   /* 語言切換浮在右上角，英文標誌只有一行時要留出它的高度，才不會壓到第一列選單 */
 }
+/* 加「記得你的光」後共七項：改成四欄兩列，選單高度維持兩列 */
+@media (max-width:460px){nav .nav-in .nav-links{grid-template-columns:repeat(4,auto)}}
 
 /* 部落格頁的標題區：固定選單底下留出空間（原本標題第一行被選單蓋住） */
 .wrap.page-head{padding-top:150px}
