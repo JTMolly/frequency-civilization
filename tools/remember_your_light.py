@@ -127,7 +127,7 @@ def yt(ep, up, table, poster_key='poster', cls='yt-frame'):
 def ask(q):
     """專區頁的問題框（每一集的頁面另外寫在 ep_page）。"""
     return (f'<div class="ryl-ask"><small>{t("ask")}</small><p>{pair(q["zh"], q["en"])}</p>'
-            f'<figcaption>{pair(q["by"]["zh"], q["by"]["en"])}</figcaption></div>')
+            + (f'<figcaption>{pair(q["by"]["zh"], q["by"]["en"])}</figcaption>' if q.get('by') else '') + '</div>')
 
 
 def buttons(nl_href, table, read_href=None):
@@ -337,7 +337,7 @@ def ep_page(e):
         tb[q['zh']] = ''
         q_html = (f'<figure class="ryl-ask ryl-ep-ask"><small>{t("ask", tb)}</small>'
                   f'<blockquote><p class="zh">{esc(q["zh"])}</p><p class="en">{esc(q["en"])}</p></blockquote>'
-                  f'<figcaption>{pair(q["by"]["zh"], q["by"]["en"], tb)}</figcaption></figure>')
+                  + (f'<figcaption>{pair(q["by"]["zh"], q["by"]["en"], tb)}</figcaption>' if q.get('by') else '') + '</figure>')
     out += f'''
 <div class="wrap page-head">
   <div class="article">

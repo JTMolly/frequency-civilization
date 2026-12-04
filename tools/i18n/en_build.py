@@ -14,8 +14,7 @@ ROOTS = 'sakaran elariah thaleon aurikai rohendal zaerah valtara kuthari meihara
 NOTES_HIDDEN = os.path.isdir('_hidden_notes')   # 頻率筆記隱藏中：不產生英文版（見 tools/notes_visibility.py）
 EN_PAGES = ['index.html', 'about.html', 'roots.html', 'tests.html', 'privacy.html', 'grid.html',
             'test.html', 'test-archetype.html', 'test-drive.html', 'report.html', 'voices.html'] + ([] if NOTES_HIDDEN else ['notes.html']) + [
-            'glow.html', 'pair.html', 'updates.html', 'star.html', 'worldview.html', 'worldview-01.html', 'worldview-02.html', 'worldview-03.html', 'blog.html', 'blog/disenchant.html', 'blog/metacognition.html', 'blog/seeing-not-outsourcing.html', 'blog/self-and-others.html', 'remember-your-light.html'] + \
-           (sorted('remember-your-light/' + f for f in os.listdir('remember-your-light') if f.endswith('.html')) if os.path.isdir('remember-your-light') else []) + \
+            'glow.html', 'pair.html', 'updates.html', 'star.html', 'worldview.html', 'worldview-01.html', 'worldview-02.html', 'worldview-03.html', 'blog.html', 'blog/disenchant.html', 'blog/metacognition.html', 'blog/seeing-not-outsourcing.html', 'blog/self-and-others.html'] + \
            [f'roots/{r}.html' for r in ROOTS] + \
            ([] if NOTES_HIDDEN else sorted('notes/' + f for f in os.listdir('notes') if f.endswith('.html')))
 EN_JS = ['fc.js', 'flow.js', 'card.js', 'assets/phrases144.js', 'games.js']
@@ -26,6 +25,11 @@ ALLOWED_CJK = {'陳槿唐', '繁中', '简中', '/* email 解鎖門（深色版�
                # 測驗結果的資料代號：刻意保留中文，畫面上另外顯示英文名稱
                '行動者', '療癒者', '教導者', '感應者', '洞見者', '鏡面者', '療癒', '探索', '服務', '守護', '突破', '創造', '傳遞', '共鳴',
                "const ARCH = ['行動者','療癒者','教導者','感應者','洞見者','鏡面者'];", "const DRIVE = ['療癒','探索','服務','守護','突破','創造','傳遞','共鳴'];"}
+
+def strip_not_en(html):
+    """<!-- ryl-home -->…<!-- /ryl-home -->（首頁的《記得你的光》區塊）還沒有英文版，英文首頁拿掉。"""
+    return re.sub(r'[ \t]*<!-- ryl-home -->.*?<!-- /ryl-home -->[ \t]*\n?', '', html, flags=re.S)
+
 
 def strip_zh_only(html):
     """<!-- zh-only -->…<!-- /zh-only --> 之間的內容只留在繁中頁，簡體與英文版拿掉。"""
@@ -142,7 +146,7 @@ def build(inject, url_of):
         key = page.replace('roots/', 'root_').replace('/', '_').replace('.html', '')
         if not has_translation(page):
             continue  # 這一頁還沒有翻譯檔，先不產生
-        src = strip_zh_only(open(page).read())
+        src = strip_not_en(strip_zh_only(open(page).read()))
         src = re.sub(r'<!-- i18n-head -->.*?<!-- /i18n-head -->', '', src, flags=re.S)
         src = re.sub(r'<!-- i18n-switch -->.*?<!-- /i18n-switch -->', '', src, flags=re.S)
         up = '../' * page.count('/')

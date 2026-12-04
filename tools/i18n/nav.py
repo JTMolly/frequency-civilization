@@ -32,6 +32,7 @@ LABELS = {  # 檔名: (繁中, 英文)
 }
 BEFORE = ['about.html']                       # 世界觀之前
 AFTER = ['roots.html', 'tests.html', 'remember-your-light.html', 'blog.html']   # 世界觀之後
+ZH_ONLY = {'remember-your-light.html'}          # 還沒有英文版的項目：英文選單不放
 MORE = ['resources.html', 'glow.html', 'pair.html', 'updates.html']
 MORE_LABEL = ('更多', 'More')
 WV_ARIA = ('展開世界觀選單', 'Open the Worldview menu')
@@ -80,7 +81,7 @@ def render(lang, up, on, cur=''):
     more = (f'<span class="nav-dd nav-more"><button type="button" class="nav-more-btn{" on" if more_on else ""}" aria-haspopup="true">{MORE_LABEL[i]}</button>'
             f'<span class="nav-sub">{sub}</span></span>')
     cta = 'nav-cta on' if 'join.html' in here else 'nav-cta'
-    items = [a(h) for h in BEFORE] + [wv] + [a(h) for h in AFTER] + [more]
+    items = [a(h) for h in BEFORE] + [wv] + [a(h) for h in AFTER if not (i == 1 and h in ZH_ONLY)] + [more]
     return ('<div class="nav-links">\n      ' + '\n      '.join(items) +
             f'\n      <a class="{cta}" href="{up}join.html">{join_label}</a>\n    </div>')
 
