@@ -123,6 +123,12 @@ def canon_script():
 HANS_FIX = [('想像', '想象'), ('帐单', '账单'), ('帐号', '账号'), ('帐户', '账户'), ('帐目', '账目')]
 
 
+# 測驗頁的題目：大陸平常的說法（只套用在該頁）
+HANS_PAGE_FIX = {'test.html': [('半夜传来一句', '半夜发来一句'), ('两个礼拜', '两个星期'), ('第一个礼拜', '第一个星期'),
+                               ('网路', '网络'), ('讯息', '消息'), ('联络', '联系'), ('机房', '机舱'),
+                               ('揪一群', '叫上一群'), ('揪朋友', '叫朋友')]}
+
+
 def hans(s):
     s = CC.convert(s)
     for a, b in HANS_FIX:
@@ -133,6 +139,8 @@ def hans(s):
 def to_hans(s, p):
     depth = p.count('/') + 1
     s = hans(s)
+    for a, b in HANS_PAGE_FIX.get(p, []):
+        s = s.replace(a, b)
     s = s.replace('<html lang="zh-Hant">', '<html lang="zh-Hans">', 1)
     # 頁面連結維持同一層（zh-hans 內也有同名頁）；其他資源（css、圖片、沒有中文的 js）回到上一層
     def fix_url(path):

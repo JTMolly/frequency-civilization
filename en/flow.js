@@ -4,7 +4,7 @@
    ============================================================ */
 (function(){
   const STAGES = [
-    {key:'fc_result_root',      url:'test.html',           name:'Root Code Test',     meta:'24 questions · about 5 min', ask:'how do I operate'},
+    {key:'fc_result_root',      url:'test.html',           name:'Root Code Test',     meta:'27 questions · about 5 min', ask:'how do I operate'},
     {key:'fc_result_archetype', url:'test-archetype.html', name:'Inner Archetype Test', meta:'10 questions · about 3 min', ask:'what role do I take in a group'},
     {key:'fc_result_drive',     url:'test-drive.html',     name:'Inner Drive Test', meta:'24 questions · about 5 min', ask:'what moves me'}
   ];

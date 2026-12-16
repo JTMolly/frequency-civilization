@@ -4,7 +4,7 @@
    ============================================================ */
 (function(){
   const STAGES = [
-    {key:'fc_result_root',      url:'test.html',           name:'语根测验',     meta:'24 题・约 5 分钟', ask:'我是什么运作模式'},
+    {key:'fc_result_root',      url:'test.html',           name:'语根测验',     meta:'27 题・约 5 分钟', ask:'我是什么运作模式'},
     {key:'fc_result_archetype', url:'test-archetype.html', name:'内在原型测验', meta:'10 题・约 3 分钟', ask:'我在人群中是什么角色'},
     {key:'fc_result_drive',     url:'test-drive.html',     name:'内在动力测验', meta:'24 题・约 5 分钟', ask:'什么在推动我'}
   ];

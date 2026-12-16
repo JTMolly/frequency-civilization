@@ -77,7 +77,7 @@ const BY_CODE = {}; KEYS.forEach(k=>{ BY_CODE[ROOTS[k].code] = k; });
 /* 畫面文字（英文版由翻譯表替換） */
 const T = {
   needTest: 'Take the Root Code Test first, so we know your Primary Root.',
-  needTestSub: '24 scenario questions, about 5 minutes. Come back to this page when you\'re done.',
+  needTestSub: '27 scenario questions, about 5 minutes. Come back to this page when you\'re done.',
   doTest: 'Start the Root Code Test',
   myRoot: 'Your Primary Root',
   ask: 'How are you today?',
@@ -116,7 +116,7 @@ const T = {
   draft: 'First version, still being validated',
   draftNote: 'This relationship table is a first version from October 2025. It was worked out from how each root operates and hasn\'t been validated with data yet. Use it to get to know each other, not to judge or select anyone.',
   invited: 'A friend invited you to see your Pair Card together.',
-  invitedSub: 'Both of you need to take the Root Code Test yourselves before you can pair. Take the test first (24 questions, about 5 minutes), then come back to this link to see your card.',
+  invitedSub: 'Both of you need to take the Root Code Test yourselves before you can pair. Take the test first (27 questions, about 5 minutes), then come back to this link to see your card.',
   invitedSaved: 'This device remembers your friend\'s link. After the test, your result page will also show "Back to my friend\'s Pair Card".',
   ownLink: 'This is your own pairing link. Send it to a friend; once they finish the test, you can see your card together.',
   makeHead: 'Create my pairing link',
