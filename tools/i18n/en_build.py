@@ -12,7 +12,7 @@ HERE = os.path.dirname(__file__)
 EN_DIR = os.path.join(HERE, 'en')
 ROOTS = 'sakaran elariah thaleon aurikai rohendal zaerah valtara kuthari meihara xonteh naeltu orishan'.split()
 NOTES_HIDDEN = os.path.isdir('_hidden_notes')   # 頻率筆記隱藏中：不產生英文版（見 tools/notes_visibility.py）
-EN_PAGES = ['index.html', 'about.html', 'roots.html', 'tests.html', 'privacy.html', 'grid.html',
+EN_PAGES = ['index.html', 'about.html', 'roots.html', 'tests.html', 'privacy.html', 'refund.html', 'full-report.html', 'grid.html',
             'test.html', 'test-archetype.html', 'test-drive.html', 'report.html', 'voices.html'] + ([] if NOTES_HIDDEN else ['notes.html']) + [
             'glow.html', 'pair.html', 'updates.html', 'star.html', 'worldview.html', 'worldview-01.html', 'worldview-02.html', 'worldview-03.html', 'blog.html', 'blog/disenchant.html', 'blog/metacognition.html', 'blog/seeing-not-outsourcing.html', 'blog/self-and-others.html'] + \
            [f'roots/{r}.html' for r in ROOTS] + \
@@ -22,6 +22,7 @@ CJK = re.compile(r'[㐀-鿿　-〿！-～]')
 ALLOWED_CJK = {'陳槿唐', '繁中', '简中', '/* email 解鎖門（深色版） */',
                # 商標標示：公司名稱刻意保留中文
                '頻率文明 Frequency Civilization® and 語根® are registered trademarks, operated by 頻率文明有限公司.',
+               '頻率文明有限公司 · Unified Business No. (Taiwan) 00252536 · Support:', '頻率文明有限公司 (registered in Taiwan)',
                # 測驗結果的資料代號：刻意保留中文，畫面上另外顯示英文名稱
                '行動者', '療癒者', '教導者', '感應者', '洞見者', '鏡面者', '療癒', '探索', '服務', '守護', '突破', '創造', '傳遞', '共鳴',
                "const ARCH = ['行動者','療癒者','教導者','感應者','洞見者','鏡面者'];", "const DRIVE = ['療癒','探索','服務','守護','突破','創造','傳遞','共鳴'];"}
