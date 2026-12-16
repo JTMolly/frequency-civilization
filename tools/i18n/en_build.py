@@ -22,7 +22,7 @@ CJK = re.compile(r'[㐀-鿿　-〿！-～]')
 ALLOWED_CJK = {'陳槿唐', '繁中', '简中', '/* email 解鎖門（深色版） */',
                # 商標標示：公司名稱刻意保留中文
                '頻率文明 Frequency Civilization® and 語根® are registered trademarks, operated by 頻率文明有限公司.',
-               '頻率文明有限公司 · Unified Business No. (Taiwan) 00252536 · Support:', '頻率文明有限公司 (registered in Taiwan)',
+               '頻率文明有限公司 (registered in Taiwan)',
                # LINE 關鍵字：讀者要照著傳的字，刻意保留中文
                '(7) One-on-one reading list: when you send 一對一 to our LINE Official Account to join the list, we record your LINE display name, the time you joined, and anything you choose to tell us (the line in your report you would most like to talk about, and the times that suit you). We use this only to notify you when one-on-one readings open and to arrange a time with you. To leave the list, send 取消登記 on LINE or email us, and we will remove you. LINE handles data under its own privacy policy.',
                # 測驗結果的資料代號：刻意保留中文，畫面上另外顯示英文名稱
