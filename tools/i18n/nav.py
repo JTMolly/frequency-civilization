@@ -22,6 +22,7 @@ LABELS = {  # 檔名: (繁中, 英文)
     'worldview.html': ('世界觀', 'Worldview'),
     'roots.html': ('語根系統', 'Root Codes'),
     'tests.html': ('語根測驗', 'Root Code Test'),
+    'full-report.html': ('完整報告', 'Full Report'),
     'remember-your-light.html': ('記得你的光', 'Remember Your Light'),
     'blog.html': ('部落格', 'Blog'),
     'resources.html': ('免費資源', 'Free Resources'),
@@ -31,7 +32,7 @@ LABELS = {  # 檔名: (繁中, 英文)
     'join.html': ('加入我們', 'Join us'),
 }
 BEFORE = ['about.html']                       # 世界觀之前
-AFTER = ['roots.html', 'tests.html', 'remember-your-light.html', 'blog.html']   # 世界觀之後
+AFTER = ['roots.html', 'tests.html', 'full-report.html', 'remember-your-light.html', 'blog.html']   # 世界觀之後
 ZH_ONLY = {'remember-your-light.html'}          # 還沒有英文版的項目：英文選單不放
 MORE = ['resources.html', 'glow.html', 'pair.html', 'updates.html']
 MORE_LABEL = ('更多', 'More')
