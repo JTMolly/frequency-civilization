@@ -103,6 +103,8 @@ def has_translation(page):
 
 
 def will_exist(target):
+    if target.startswith('remember-your-light/twelve-nights'):   # 英文頁另外做好放在 en/ 底下，不走翻譯表
+        return os.path.exists(os.path.join('en', target))
     if target in EN_PAGES:
         return has_translation(target)
     if target in EN_JS:
