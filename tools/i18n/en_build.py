@@ -13,7 +13,7 @@ EN_DIR = os.path.join(HERE, 'en')
 ROOTS = 'sakaran elariah thaleon aurikai rohendal zaerah valtara kuthari meihara xonteh naeltu orishan'.split()
 NOTES_HIDDEN = os.path.isdir('_hidden_notes')   # 頻率筆記隱藏中：不產生英文版（見 tools/notes_visibility.py）
 EN_PAGES = ['index.html', 'about.html', 'roots.html', 'tests.html', 'privacy.html', 'refund.html', 'full-report.html', 'grid.html',
-            'test.html', 'test-archetype.html', 'test-drive.html', 'report.html', 'voices.html'] + ([] if NOTES_HIDDEN else ['notes.html']) + [
+            'test.html', 'test-archetype.html', 'test-drive.html', 'report.html', 'voices.html', 'resources.html', 'join.html', 'awareness.html'] + ([] if NOTES_HIDDEN else ['notes.html']) + [
             'glow.html', 'pair.html', 'updates.html', 'star.html', 'worldview.html', 'worldview-01.html', 'worldview-02.html', 'worldview-03.html', 'remember-your-light.html', 'remember-your-light/ep01.html', 'remember-your-light/still-out.html', 'blog.html', 'blog/disenchant.html', 'blog/metacognition.html', 'blog/seeing-not-outsourcing.html', 'blog/self-and-others.html'] + \
            [f'roots/{r}.html' for r in ROOTS] + \
            ([] if NOTES_HIDDEN else sorted('notes/' + f for f in os.listdir('notes') if f.endswith('.html')))

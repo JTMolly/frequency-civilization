@@ -50,11 +50,15 @@ td.score{white-space:nowrap;letter-spacing:.15em}
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:20px}
 .actions{display:flex;gap:16px;margin:44px 0 10px;flex-wrap:wrap}
 .note{font-size:12.5px;color:var(--muted);opacity:.75}
+@media(max-width:600px){html[lang=en] th,html[lang=en] td{padding:9px 8px;font-size:13.5px;letter-spacing:0;width:auto!important}html[lang=en] td.score{white-space:normal;min-width:74px;letter-spacing:.06em}}
 @media print{
   body{background:#fff;color:#1a1a1a}
   :root{--bg:#fff;--bg2:#f6f3ec;--card:#faf8f4;--text:#1a1a1a;--muted:#333;--gold:#8a6d3b;--gold-soft:#6b5122;--line:#ccc}
   nav,.actions{display:none !important}
   main{padding:10px 0}
+  html[lang=en] .q .wline{height:26px}
+  html[lang=en] .q{margin-bottom:15px}
+  html[lang=en] .tm-line{margin:10px 0 0!important}
   th,td{border-color:#bbb}
   .q .wline,.wline{border-color:#bbb}
 }
@@ -76,7 +80,7 @@ td.score{white-space:nowrap;letter-spacing:.15em}
 
 
 
-<!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/awareness.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/awareness.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/awareness.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
+<!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/awareness.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/awareness.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/awareness.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/awareness.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 <script>(function(){var P=[["\u884c\u52a8\u8005", "\u884c\u52d5\u8005"], ["\u7597\u6108\u8005", "\u7642\u7652\u8005"], ["\u6559\u5bfc\u8005", "\u6559\u5c0e\u8005"], ["\u611f\u5e94\u8005", "\u611f\u61c9\u8005"], ["\u6d1e\u89c1\u8005", "\u6d1e\u898b\u8005"], ["\u955c\u9762\u8005", "\u93e1\u9762\u8005"], ["\u7597\u6108", "\u7642\u7652"], ["\u63a2\u7d22", "\u63a2\u7d22"], ["\u670d\u52a1", "\u670d\u52d9"], ["\u5b88\u62a4", "\u5b88\u8b77"], ["\u7a81\u7834", "\u7a81\u7834"], ["\u521b\u9020", "\u5275\u9020"], ["\u4f20\u9012", "\u50b3\u905e"], ["\u5171\u9e23", "\u5171\u9cf4"]];function s2t(v){P.forEach(function(p){v=v.split(p[0]).join(p[1]);});return v;}function t2s(v){P.forEach(function(p){v=v.split(p[1]).join(p[0]);});return v;}window.FC_CANON=function(o){return JSON.parse(s2t(JSON.stringify(o)));};window.FC_T2S=function(o){return JSON.parse(t2s(JSON.stringify(o)));};var S=Storage.prototype,g=S.getItem,st=S.setItem;S.getItem=function(k){var v=g.call(this,k);return (v&&/^fc_result_/.test(k))?t2s(v):v;};S.setItem=function(k,v){return st.call(this,k,/^fc_result_/.test(k)?s2t(String(v)):v);};})();</script>
 </head>
 <body>
@@ -98,7 +102,7 @@ td.score{white-space:nowrap;letter-spacing:.15em}
   
   
   
-  <!-- i18n-switch --><div class="lang-switch" aria-label="Language"><a href="../awareness.html" hreflang="zh-Hant" lang="zh-Hant">繁中</a><a href="../zh-hans/awareness.html" hreflang="zh-Hans" lang="zh-Hans" class="on">简中</a><a href="../en/index.html" hreflang="en" lang="en">EN</a></div><!-- /i18n-switch -->
+  <!-- i18n-switch --><div class="lang-switch" aria-label="Language"><a href="../awareness.html" hreflang="zh-Hant" lang="zh-Hant">繁中</a><a href="../zh-hans/awareness.html" hreflang="zh-Hans" lang="zh-Hans" class="on">简中</a><a href="../en/awareness.html" hreflang="en" lang="en">EN</a></div><!-- /i18n-switch -->
   <a class="back" href="resources.html">← 回免费资源</a>
 </div></nav>
 
