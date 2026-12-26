@@ -852,3 +852,14 @@ html[lang=en] .hm-svg .hm-s{font-size:12px}
 /* 手機換行：避免最後一行只剩一個字 */
 p,li,blockquote,figcaption{text-wrap:pretty}
 h1,h2,h3,h4{text-wrap:balance}
+
+/* 選單項目多，中等寬度的電腦螢幕：先縮小間距，再窄就讓選單自己排一行，語言切換才不會被切掉 */
+@media(min-width:1241px) and (max-width:1365px){
+  .nav-in{max-width:none;padding:16px 24px;gap:14px}
+  .logo{font-size:13px;letter-spacing:.1em}
+  .nav-links{gap:15px;font-size:13px;letter-spacing:.04em}
+}
+@media(min-width:961px) and (max-width:1190px){
+  .nav-in:has(>.nav-links){flex-wrap:wrap;row-gap:2px;padding:10px 24px}
+  .nav-in>.nav-links{order:3;flex:1 0 100%}
+}

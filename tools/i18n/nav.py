@@ -33,7 +33,7 @@ LABELS = {  # 檔名: (繁中, 英文)
 }
 BEFORE = ['about.html']                       # 世界觀之前
 AFTER = ['roots.html', 'tests.html', 'full-report.html', 'remember-your-light.html', 'blog.html']   # 世界觀之後
-ZH_ONLY = {'remember-your-light.html'}          # 還沒有英文版的項目：英文選單不放
+ZH_ONLY = set()          # 還沒有英文版的項目：英文選單不放
 MORE = ['resources.html', 'glow.html', 'pair.html', 'updates.html']
 MORE_LABEL = ('更多', 'More')
 WV_ARIA = ('展開世界觀選單', 'Open the Worldview menu')
