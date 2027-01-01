@@ -98,6 +98,8 @@ def has_translation(page):
 
 
 def will_exist(target):
+    if target in ('checkout.html', 'status.html', 'my-report.html'):   # 付款三頁的英文版另外做好放在 en/ 底下
+        return os.path.exists(os.path.join('en', target))
     if target.startswith('remember-your-light/twelve-nights'):   # 英文頁另外做好放在 en/ 底下，不走翻譯表
         return os.path.exists(os.path.join('en', target))
     if target in EN_PAGES:

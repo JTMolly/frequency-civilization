@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<title>Payment Status | Frequency Civilization</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261109a">
+<link rel="stylesheet" href="../pay.css?v=20270101a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+</head>
+<body>
+<nav>
+  <div class="nav-in pay-nav">
+    <a class="logo" href="index.html">FREQUENCY CIVILIZATION</a>
+    <div class="pay-lang" aria-label="Language"><a href="../status.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant">中文</a><span class="sep" aria-hidden="true">｜</span><a href="status.html" data-lang="en" hreflang="en" lang="en" class="on" aria-current="true">EN</a></div>
+  </div>
+</nav>
+
+<main class="pay-main">
+  <div class="pay-wrap">
+    <section class="pay-state" data-state="processing" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="Confirming your payment | Frequency Civilization">Confirming your payment</h1>
+      <p>We’re checking your payment with the payment provider. Please keep this page open and don’t pay again. The page will update automatically once your payment is confirmed.</p>
+      <p class="pay-hint">If you came back here before entering your card number, your payment wasn’t submitted. Go <a href="checkout.html">back to checkout</a> and select “Continue to payment” again.</p>
+      <p data-pay-neterr hidden>We can’t check your payment status right now. We’ll check again shortly. Please don’t pay again.</p>
+      <p data-pay-stopped hidden>It’s been 5 minutes, and we’re still waiting for payment confirmation. Please don’t pay again. Select “Check again” or email us at: <span class="addr" style="user-select:all;-webkit-user-select:all">frequency.civilization@gmail.com</span></p>
+      <button type="button" class="btn pay-btn" data-pay-reload>Check again</button>
+    </section>
+    <section class="pay-state" data-state="success" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="Payment complete | Frequency Civilization">Payment complete</h1>
+      <p>Your report is ready to read. An email with the link is also on its way to you. If you don’t see it, check your spam folder.</p>
+      <a class="btn solid pay-btn" href="my-report.html">Read my report</a>
+    </section>
+    <section class="pay-state" data-state="cancel" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="Payment not completed | Frequency Civilization">Payment not completed</h1>
+      <p>Your report will unlock once you finish paying. You can return to checkout whenever you’re ready.</p>
+      <a class="btn solid pay-btn" href="checkout.html">Back to checkout</a>
+      <a class="pay-alt" href="full-report.html">About the report</a>
+    </section>
+    <section class="pay-state" data-state="fail" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="Payment did not go through | Frequency Civilization">Payment did not go through</h1>
+      <p>Your payment didn’t go through, so your report is still locked. If you don’t see a charge on your card, you can try again or use a different card.</p>
+      <p>If you see a charge for this order, or it still doesn’t work, please email us before trying again: <span class="addr" style="user-select:all;-webkit-user-select:all">frequency.civilization@gmail.com</span></p>
+      <a class="btn solid pay-btn" href="checkout.html">Try again</a>
+    </section>
+    <section class="pay-state" data-state="nodevice" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="No pending order found in this browser | Frequency Civilization">No pending order found in this browser</h1>
+      <p>If you’ve already bought the report, go to the report page and enter the email address you used at checkout. This also works if you paid in the Instagram or LINE app.</p>
+      <a class="btn solid pay-btn" href="my-report.html">Go to the report page</a>
+      <a class="pay-alt" href="checkout.html">Back to checkout</a>
+    </section>
+    <section class="pay-state" data-state="refunded" hidden>
+      <div class="sec-kicker">PAYMENT STATUS</div>
+      <h1 data-title="This order has been refunded | Frequency Civilization">This order has been refunded</h1>
+      <p>This order no longer gives you access to the report.</p>
+      <a class="pay-alt" href="full-report.html">About the report</a>
+    </section>
+  </div>
+</main>
+<footer class="pay-foot">
+  <div class="wrap">
+    <div class="legal">
+      Everything on this site is an educational, self-knowledge tool. It is not medical care, psychotherapy or a diagnosis.<br>
+      <a href="privacy.html">Privacy Policy</a>・<a href="full-report.html">Full Root Report</a>・<a href="refund.html">Refunds</a><br>
+      Support: <span class="addr">frequency.civilization@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<script src="../pay.js?v=20270101a"></script>
+</body>
+</html>

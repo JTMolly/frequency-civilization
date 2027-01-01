@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<title>付款狀態｜頻率文明 Frequency Civilization</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261109a">
+<link rel="stylesheet" href="pay.css?v=20270101a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+</head>
+<body>
+<nav>
+  <div class="nav-in pay-nav">
+    <a class="logo" href="index.html">頻率文明 FREQUENCY CIVILIZATION</a>
+    <div class="pay-lang" aria-label="Language"><a href="status.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant" class="on" aria-current="true">中文</a><span class="sep" aria-hidden="true">｜</span><a href="en/status.html" data-lang="en" hreflang="en" lang="en">EN</a></div>
+  </div>
+</nav>
+
+<main class="pay-main">
+  <div class="pay-wrap">
+    <section class="pay-state" data-state="processing" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="付款處理中｜頻率文明 Frequency Civilization">付款處理中</h1>
+      <p>我們正在確認這筆付款。請先別關掉這一頁，也不要重複付款。確認好了，畫面會自己更新。</p>
+      <p class="pay-hint">如果你還沒填卡號就回到這一頁，這次的付款沒有送出，可以<a href="checkout.html">回到結帳</a>，再按一次「前往付款」。</p>
+      <p data-pay-neterr hidden>現在查不到付款狀態，等一下會自動再查一次。請先不要重新付款。</p>
+      <p data-pay-stopped hidden>已經過了 5 分鐘，還沒收到付款確認。請先不要重新付款。可以按下面的按鈕再查一次，或寫信給我們：<span class="addr" style="user-select:all;-webkit-user-select:all">frequency.civilization@gmail.com</span></p>
+      <button type="button" class="btn pay-btn" data-pay-reload>重新查看狀態</button>
+    </section>
+    <section class="pay-state" data-state="success" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="付款完成｜頻率文明 Frequency Civilization">付款完成</h1>
+      <p>報告已經開通，現在就可以看。我們也會把報告連結寄到你的信箱。沒收到的話，先看一下垃圾郵件匣。</p>
+      <a class="btn solid pay-btn" href="my-report.html">閱讀我的報告</a>
+    </section>
+    <section class="pay-state" data-state="cancel" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="付款沒有完成｜頻率文明 Frequency Civilization">付款沒有完成</h1>
+      <p>這次沒有完成付款，報告還沒開通。想繼續的時候，可以再回到結帳頁。</p>
+      <a class="btn solid pay-btn" href="checkout.html">回到結帳</a>
+      <a class="pay-alt" href="full-report.html">先看報告介紹</a>
+    </section>
+    <section class="pay-state" data-state="fail" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="付款沒有成功｜頻率文明 Frequency Civilization">付款沒有成功</h1>
+      <p>這次付款沒有成功，報告還沒開通。先看一下卡片有沒有這筆扣款，沒有的話，可以再試一次，或換一張卡。</p>
+      <p>如果已經看到這筆扣款，或再試還是不行，請先別再付款，寫信給我們，我們幫你查：<span class="addr" style="user-select:all;-webkit-user-select:all">frequency.civilization@gmail.com</span></p>
+      <a class="btn solid pay-btn" href="checkout.html">再試一次</a>
+    </section>
+    <section class="pay-state" data-state="nodevice" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="這個瀏覽器裡沒有進行中的訂單｜頻率文明 Frequency Civilization">這個瀏覽器裡沒有進行中的訂單</h1>
+      <p>已經買過報告的話，請到報告頁，用結帳時填的 email 找回。在 IG 或 LINE 裡付款的，也是這樣找回。</p>
+      <a class="btn solid pay-btn" href="my-report.html">到報告頁</a>
+      <a class="pay-alt" href="checkout.html">回到結帳</a>
+    </section>
+    <section class="pay-state" data-state="refunded" hidden>
+      <div class="sec-kicker">付款狀態</div>
+      <h1 data-title="這筆訂單已經退款｜頻率文明 Frequency Civilization">這筆訂單已經退款</h1>
+      <p>閱讀權限已經關閉。</p>
+      <a class="pay-alt" href="full-report.html">看報告介紹</a>
+    </section>
+  </div>
+</main>
+<footer class="pay-foot">
+  <div class="wrap">
+    <div class="legal">
+      本網站所有內容為教育與自我認知工具，不涉及醫療、心理治療或診斷服務。<br>
+      <a href="privacy.html">隱私權政策</a>・<a href="full-report.html">語根完整報告</a>・<a href="refund.html">退款說明</a><br>
+      客服信箱：<span class="addr">frequency.civilization@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<script src="pay.js?v=20270101a"></script>
+</body>
+</html>

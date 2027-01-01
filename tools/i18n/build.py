@@ -31,6 +31,10 @@ CANON_TERMS = ['行動者', '療癒者', '教導者', '感應者', '洞見者', 
 NOTES_HIDDEN = os.path.isdir('_hidden_notes')
 
 
+# 付款三頁（結帳、付款狀態、我的報告）只有繁中和英文，en/ 底下那份另外做好；build 不碰，也不產生簡中版。
+PAY_PAGES = ('checkout.html', 'status.html', 'my-report.html')
+
+
 def pages():
     out = subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
     extra = [p for p in ('voices.html', 'notes.html') if os.path.exists(p)]
@@ -38,7 +42,7 @@ def pages():
     allp = sorted(set(out + extra))
     if NOTES_HIDDEN:
         allp = [p for p in allp if p != 'notes.html' and not p.startswith('notes/')]
-    return [p for p in allp if not p.startswith(('zh-hans/', 'en/', '_old_site/', '_hidden_notes/', 'tools/')) and p != 'builders.html']
+    return [p for p in allp if not p.startswith(('zh-hans/', 'en/', '_old_site/', '_hidden_notes/', 'tools/')) and p != 'builders.html' and p not in PAY_PAGES]
 
 
 def en_exists(p):
@@ -148,6 +152,8 @@ def to_hans(s, p):
             return path
         clean = path.split('?')[0].split('#')[0]
         target = os.path.normpath(os.path.join(os.path.dirname(p), clean))
+        if target in PAY_PAGES:
+            return '../' + path
         if clean.endswith('.html') or target in JS_WITH_TEXT:
             return path
         return '../' + path

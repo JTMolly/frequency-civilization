@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<title>Checkout | Frequency Civilization</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261109a">
+<link rel="stylesheet" href="../pay.css?v=20270101a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+</head>
+<body>
+<nav>
+  <div class="nav-in pay-nav">
+    <a class="logo" href="index.html">FREQUENCY CIVILIZATION</a>
+    <div class="pay-lang" aria-label="Language"><a href="../checkout.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant">中文</a><span class="sep" aria-hidden="true">｜</span><a href="checkout.html" data-lang="en" hreflang="en" lang="en" class="on" aria-current="true">EN</a></div>
+  </div>
+</nav>
+
+<main class="pay-main">
+  <div class="pay-wrap">
+    <div class="sec-kicker">CHECKOUT</div>
+    <h1>Review your order</h1>
+
+    <section class="pay-card" aria-labelledby="sumH">
+      <h2 id="sumH">Order summary</h2>
+      <dl class="pay-dl">
+        <div><dt>Item</dt><dd>Remember Yourself: Full Root Report</dd></div>
+        <div id="payResult" hidden><dt>Your test result</dt><dd>Primary root <span data-pay-root="top"></span><br>Secondary root <span data-pay-root="sec"></span></dd></div>
+        <div><dt>Amount</dt><dd><span class="amt" data-pay-price>NT$399</span><span class="sub">New Taiwan dollars · one-time payment</span></dd></div>
+        <div><dt>Delivery</dt><dd>You can read your report on this website as soon as your payment goes through. We’ll also send a link to the email address you enter below.</dd></div>
+        <div><dt>Invoice</dt><dd>We issue a uniform invoice as required by law in Taiwan.</dd></div>
+      </dl>
+    </section>
+
+    <p class="pay-tip" id="payOwned" hidden>You already have a report on this device. You can <a href="my-report.html">read it now</a> without paying again. Another payment will create a new order.</p>
+    <p class="pay-tip" id="payNoResult" hidden>We can’t find your Root Code Test result in this browser. We need it to create your report. If you’ve already taken the test, check out using the same browser on the same device. Otherwise, <a href="test.html">take the free test</a> first. It takes about 5 minutes.</p>
+    <p class="pay-tip" data-pay-miss="both" hidden>You haven’t taken the <a href="test-drive.html">Inner Drive</a> or <a href="test-archetype.html">Inner Archetype</a> test yet. Chapter 3 uses both, so we recommend taking them before you buy. They’re free and take about 8 minutes in total. If you buy now, those two parts of Chapter 3 will be reflection questions instead. Taking the tests later won’t change this report.</p>
+    <p class="pay-tip" data-pay-miss="drive" hidden>You haven’t taken the <a href="test-drive.html">Inner Drive</a> test yet. Chapter 3 uses it, so we recommend taking it before you buy. It’s free and takes about 5 minutes. If you buy now, that part of Chapter 3 will be a reflection question instead. Taking the test later won’t change this report.</p>
+    <p class="pay-tip" data-pay-miss="arch" hidden>You haven’t taken the <a href="test-archetype.html">Inner Archetype</a> test yet. Chapter 3 uses it, so we recommend taking it before you buy. It’s free and takes about 3 minutes. If you buy now, that part of Chapter 3 will be a reflection question instead. Taking the test later won’t change this report.</p>
+
+    <form id="payForm" novalidate data-why-noresult="We can’t create your order without your Root Code Test result." data-why-server="We couldn’t create your order. Please try again in a moment." data-why-notready="This report is currently unavailable, so we’re not accepting payment for it." data-why-email-empty="Enter your email address." data-why-email-bad="Please enter a valid email address." data-why-agree="Tick the box to agree before paying.">
+      <div class="pay-field">
+        <label for="payEmail">Email address (required)</label>
+        <input type="email" id="payEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="payEmailHint">
+        <p class="pay-hint" id="payEmailHint">We’ll send your report link to this address. You’ll also need it to get back to your report, so please check it for typos.</p>
+      </div>
+      <label class="pay-agree" for="payAgree">
+        <input type="checkbox" id="payAgree" name="agree" aria-describedby="payAgreeHint">
+        <span>I’ve read the <a href="refund.html" target="_blank" rel="noopener">Refunds</a> page and agree to immediate access to my report after payment.</span>
+      </label>
+      <p class="pay-hint pay-agree-hint" id="payAgreeHint">Your report unlocks as soon as your payment goes through, so the seven-day right to cancel does not apply. We issue refunds in two cases. If your payment goes through but your report doesn’t unlock, we refund that payment in full. If you pay more than once for the same report, we refund the extra payments in full.</p>
+      <div class="pay-submit">
+        <button type="submit" class="btn solid pay-btn" id="payBtn" aria-disabled="true" aria-describedby="payWhy"><span class="l1">Continue to payment</span><span class="l2" data-pay-price>NT$399</span></button>
+        <p class="pay-why" id="payWhy" role="status" aria-live="polite"></p>
+      </div>
+      <p class="pay-hint" style="margin-top:14px !important">Next, you’ll go to NewebPay, a payment provider in Taiwan, to complete your payment. Enter your card number only on that page. We never receive or store your full card number.</p>
+    </form>
+
+    <p class="pay-seller">頻率文明有限公司 (registered in Taiwan)<br>Support: <span class="addr">frequency.civilization@gmail.com</span></p>
+  </div>
+</main>
+<footer class="pay-foot">
+  <div class="wrap">
+    <div class="legal">
+      Everything on this site is an educational, self-knowledge tool. It is not medical care, psychotherapy or a diagnosis.<br>
+      <a href="privacy.html">Privacy Policy</a>・<a href="full-report.html">Full Root Report</a>・<a href="refund.html">Refunds</a><br>
+      Support: <span class="addr">frequency.civilization@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<script src="../pay.js?v=20270101a"></script>
+</body>
+</html>
