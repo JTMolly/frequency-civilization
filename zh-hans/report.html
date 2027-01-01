@@ -87,6 +87,7 @@ h1{font-size:clamp(26px,4.6vw,38px);margin-bottom:10px}
 
 
 
+<link rel="stylesheet" href="../pay.css?v=20270101a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/report.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/report.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/report.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/report.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 <script>(function(){var P=[["\u884c\u52a8\u8005", "\u884c\u52d5\u8005"], ["\u7597\u6108\u8005", "\u7642\u7652\u8005"], ["\u6559\u5bfc\u8005", "\u6559\u5c0e\u8005"], ["\u611f\u5e94\u8005", "\u611f\u61c9\u8005"], ["\u6d1e\u89c1\u8005", "\u6d1e\u898b\u8005"], ["\u955c\u9762\u8005", "\u93e1\u9762\u8005"], ["\u7597\u6108", "\u7642\u7652"], ["\u63a2\u7d22", "\u63a2\u7d22"], ["\u670d\u52a1", "\u670d\u52d9"], ["\u5b88\u62a4", "\u5b88\u8b77"], ["\u7a81\u7834", "\u7a81\u7834"], ["\u521b\u9020", "\u5275\u9020"], ["\u4f20\u9012", "\u50b3\u905e"], ["\u5171\u9e23", "\u5171\u9cf4"]];function s2t(v){P.forEach(function(p){v=v.split(p[0]).join(p[1]);});return v;}function t2s(v){P.forEach(function(p){v=v.split(p[1]).join(p[0]);});return v;}window.FC_CANON=function(o){return JSON.parse(s2t(JSON.stringify(o)));};window.FC_T2S=function(o){return JSON.parse(t2s(JSON.stringify(o)));};var S=Storage.prototype,g=S.getItem,st=S.setItem;S.getItem=function(k){var v=g.call(this,k);return (v&&/^fc_result_/.test(k))?t2s(v):v;};S.setItem=function(k,v){return st.call(this,k,/^fc_result_/.test(k)?s2t(String(v)):v);};})();</script>
 </head>
@@ -131,6 +132,28 @@ h1{font-size:clamp(26px,4.6vw,38px);margin-bottom:10px}
   <div id="secArch" class="sec"></div>
   <div id="secDrive" class="sec"></div>
 
+    <!-- pay-preview -->
+    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
+      <div class="pp-kicker">完整报告</div>
+      <h2 id="ppTitle">《记得自己》语根完整报告</h2>
+      <p>上面是你的免费测验结果。完整报告有四章，中文版大约 800 到 1,000 字，写你在团队里最先注意到什么、同一句话还能怎么说、什么让你有动力，最后给你一件这星期就能试的小事。</p>
+      <ol class="pp-toc">
+        <li><i>01</i><span>我在团队里先看见什么</span></li>
+        <li><i>02</i><span>换一句话，让伙伴接得住</span></li>
+        <li><i>03</i><span>我为什么想这样做</span></li>
+        <li><i>04</i><span>读完后，我想试的一件小事</span></li>
+      </ol>
+      <div class="pp-sample">
+        <div class="pp-sample-h">先看一段你的第一章</div>
+        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+      </div>
+      <div class="pp-buy-row">
+        <a class="btn solid pp-buy" href="../checkout.html"><span class="l1">读完整报告</span><span class="l2">NT$399・一次付清</span></a>
+        <p class="pp-small">付款后立即开通，在网站上阅读；连结同时寄到你的信箱。<br><a href="refund.html">退款说明</a>・<a href="full-report.html">报告介绍</a></p>
+      </div>
+    </section>
+    <!-- /pay-preview -->
+
   <div class="sec">
     <h2>一对一笔记</h2>
     <div class="sub">SESSION NOTES</div>
@@ -147,6 +170,7 @@ h1{font-size:clamp(26px,4.6vw,38px);margin-bottom:10px}
   <p class="note note-screen">这份报告用你在这个浏览器完成的测验结果，在你的装置上产生，报告本身不会上传；测验结果则以匿名方式计入统计。<br>本报告为教育与自我认知工具，不具医疗或心理诊断性质。</p>
 </div></main>
 
+<script src="report-samples.js?v=20270101a"></script>
 <script src="assets/phrases144.js?v=20261216s"></script>
 <script>
 const ROOTS = {
@@ -253,6 +277,7 @@ if(D){
     <div class="card"><h3>副动力：${D.sec}型</h3><p>${DRIVE[D.sec].sub}——特定情境中会被启动的辅助动力。</p></div>
     <div class="card"><h3>耗损警示：${D.low}型</h3><p>这是分数最低的动力模式。长期被要求以此模式运作，容易疲惫或空耗——安排位置时要避开。</p></div>`;
 } else document.getElementById('secDrive').classList.add('hidden');
+if(R && !DEMO && window.fcReportPreview) fcReportPreview(R.top);
 </script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">频率文明®、语根® 为注册商标，由频率文明有限公司营运。</p>
 </body>

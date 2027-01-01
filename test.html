@@ -139,6 +139,7 @@ main{padding:120px 0 90px;min-height:100vh}
 
 
 
+<link rel="stylesheet" href="pay.css?v=20270101a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 </head>
 <body>
@@ -228,6 +229,27 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="bars" id="bars"></div>
       <div class="second" id="rsecond"></div>
     </div>
+    <!-- pay-preview -->
+    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
+      <div class="pp-kicker">完整報告</div>
+      <h2 id="ppTitle">《記得自己》語根完整報告</h2>
+      <p>上面是你的免費測驗結果。完整報告有四章，中文版大約 800 到 1,000 字，寫你在團隊裡最先注意到什麼、同一句話還能怎麼說、什麼讓你有動力，最後給你一件這星期就能試的小事。</p>
+      <ol class="pp-toc">
+        <li><i>01</i><span>我在團隊裡先看見什麼</span></li>
+        <li><i>02</i><span>換一句話，讓夥伴接得住</span></li>
+        <li><i>03</i><span>我為什麼想這樣做</span></li>
+        <li><i>04</i><span>讀完後，我想試的一件小事</span></li>
+      </ol>
+      <div class="pp-sample">
+        <div class="pp-sample-h">先看一段你的第一章</div>
+        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+      </div>
+      <div class="pp-buy-row">
+        <a class="btn solid pp-buy" href="checkout.html"><span class="l1">讀完整報告</span><span class="l2">NT$399・一次付清</span></a>
+        <p class="pp-small">付款後立即開通，在網站上閱讀；連結同時寄到你的信箱。<br><a href="refund.html">退款說明</a>・<a href="full-report.html">報告介紹</a></p>
+      </div>
+    </section>
+    <!-- /pay-preview -->
     <div id="cardBox" style="margin:30px 0 8px"></div>
     <div class="cta-row">
       <button class="btn solid" onclick="makeMyCard()">產生我的角色卡</button>
@@ -430,6 +452,7 @@ function finish(){
 
   document.getElementById('result').classList.remove('hidden');
   renderChain();
+  if(window.fcReportPreview) fcReportPreview(topRoot);
   const rl = document.getElementById('rootLink');
   if(rl && ROOT_SLUG[topRoot]) rl.innerHTML = `<a href="roots/${ROOT_SLUG[topRoot]}.html">深入認識 ${esc(topRoot)}・${R.name}：特質、穩定與失衡時的表現、主題曲與故事 →</a>`;
   /* 深度層（分數分佈＋副語根）需 email 解鎖；匿名數據先入庫 */
@@ -497,6 +520,7 @@ function fromShared(){
   }
 })();
 </script>
+<script src="report-samples.js?v=20270101a"></script>
 <script src="flow.js?v=20261216s"></script>
 <script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root');</script>
 <script src="fc.js?v=20261022a"></script>

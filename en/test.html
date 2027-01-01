@@ -125,6 +125,7 @@ main{padding:120px 0 90px;min-height:100vh}
 <link href="../flow.css?v=20261010f" rel="stylesheet"/>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+<link href="../pay.css?v=20270101a" rel="stylesheet"/>
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><style>html[lang=en] body{letter-spacing:.01em}html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .qtext,html[lang=en] .lead{letter-spacing:.01em}html[lang=en] .btn{letter-spacing:.06em}html[lang=en] .nav-links,html[lang=en] .logo{letter-spacing:.05em}</style><!-- /i18n-head -->
 </head>
 <body>
@@ -194,6 +195,27 @@ main{padding:120px 0 90px;min-height:100vh}
 <div class="bars" id="bars"></div>
 <div class="second" id="rsecond"></div>
 </div>
+<!-- pay-preview -->
+<section aria-labelledby="ppTitle" class="pp note-screen hidden" id="paidPreview">
+<div class="pp-kicker">Full Report</div>
+<h2 id="ppTitle">Remember Yourself: Full Root Report</h2>
+<p>Your free test result is shown above. The full report has four chapters, about 450 to 650 words in English. It looks at what you notice first when you work in a team, how you might say the same thing differently, and what motivates you. It ends with one small thing you can try this week.</p>
+<ol class="pp-toc">
+<li><i>01</i><span>What I Notice First in a Team</span></li>
+<li><i>02</i><span>A Different Way to Say It</span></li>
+<li><i>03</i><span>What Moves Me to Act</span></li>
+<li><i>04</i><span>One Small Thing I’d Like to Try</span></li>
+</ol>
+<div class="pp-sample">
+<div class="pp-sample-h">A preview of your first chapter</div>
+<blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+</div>
+<div class="pp-buy-row">
+<a class="btn solid pp-buy" href="checkout.html"><span class="l1">Read the full report</span><span class="l2">NT$399 · one-time payment</span></a>
+<p class="pp-small">Unlocks right after payment and is read on this website. A link is also sent to your email.<br/><a href="refund.html">Refunds</a> · <a href="full-report.html">About the report</a></p>
+</div>
+</section>
+<!-- /pay-preview -->
 <div id="cardBox" style="margin:30px 0 8px"></div>
 <div class="cta-row">
 <button class="btn solid" onclick="makeMyCard()">Make my role card</button>
@@ -393,6 +415,7 @@ function finish(){
 
   document.getElementById('result').classList.remove('hidden');
   renderChain();
+  if(window.fcReportPreview) fcReportPreview(topRoot);
   const rl = document.getElementById('rootLink');
   if(rl && ROOT_SLUG[topRoot]) rl.innerHTML = `<a href="../roots/${ROOT_SLUG[topRoot]}.html">Get to know ${esc(topRoot)} · ${R.name}: traits, steady and off-balance states, theme song and story →</a>`;
   /* the deeper layer needs an email to unlock; anonymous data is saved first */
@@ -460,6 +483,7 @@ function fromShared(){
   }
 })();
 </script>
+<script src="../report-samples.js?v=20270101a"></script>
 <script src="flow.js?v=20261216s"></script>
 <script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root');</script>
 <script src="fc.js?v=20261022a"></script>
