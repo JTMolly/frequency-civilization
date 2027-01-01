@@ -46,7 +46,11 @@
     try{
       const q = new URLSearchParams(location.search).get('from') || '';
       if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
-      return sessionStorage.getItem('fc_from') || '';
+      const s = sessionStorage.getItem('fc_from');
+      if(s) return s;
+      /* 從小遊戲頁另開分頁過來時，用一天內記下的代號 */
+      const l = (localStorage.getItem('fc_from') || '').split('|');
+      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 864e5) ? l[0] : '';
     }catch(e){ return ''; }
   })();
 

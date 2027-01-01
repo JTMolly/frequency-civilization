@@ -15,6 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+<script>/* 網址帶 ?from=代號 時記一天，做測驗時才知道是從哪一則內容來的（只有代號） */
+try{const q=new URLSearchParams(location.search).get('from')||'';if(/^[a-z0-9_-]{1,24}$/i.test(q))localStorage.setItem('fc_from',q+'|'+Date.now())}catch(e){}</script>
 <style>
 *{box-sizing:border-box}html{background:#151c31;color:#fff4dc}body{margin:0;font:17px/1.9 'Songti TC','Noto Serif TC',serif;letter-spacing:.055em;background:radial-gradient(ellipse at 20% 50%,#374463 0,transparent 65%),#151c31}button,a,input{color:inherit;font:inherit;letter-spacing:inherit}
 main{min-height:100svh;max-width:1250px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:4vh 5vw;gap:5vw}
