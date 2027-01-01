@@ -33,6 +33,8 @@ NOTES_HIDDEN = os.path.isdir('_hidden_notes')
 
 # 付款三頁（結帳、付款狀態、我的報告）只有繁中和英文，en/ 底下那份另外做好；build 不碰，也不產生簡中版。
 PAY_PAGES = ('checkout.html', 'status.html', 'my-report.html')
+# 只有英文的單頁，build 不碰。
+EN_ONLY = ('kid.html',)
 
 
 def pages():
@@ -42,7 +44,7 @@ def pages():
     allp = sorted(set(out + extra))
     if NOTES_HIDDEN:
         allp = [p for p in allp if p != 'notes.html' and not p.startswith('notes/')]
-    return [p for p in allp if not p.startswith(('zh-hans/', 'en/', '_old_site/', '_hidden_notes/', 'tools/')) and p != 'builders.html' and p not in PAY_PAGES]
+    return [p for p in allp if not p.startswith(('zh-hans/', 'en/', '_old_site/', '_hidden_notes/', 'tools/')) and p != 'builders.html' and p not in PAY_PAGES and p not in EN_ONLY]
 
 
 def en_exists(p):

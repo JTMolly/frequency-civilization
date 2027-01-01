@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which kid were you? | Frequency Civilization</title>
+<meta name="description" content="Tap the one that sounds most like you as a kid.">
+<link rel="canonical" href="https://frequency-civilization.com/kid">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frequency Civilization">
+<meta property="og:title" content="Which kid were you?">
+<meta property="og:description" content="Tap the one that sounds most like you as a kid.">
+<meta property="og:url" content="https://frequency-civilization.com/kid">
+<meta property="og:image" content="https://frequency-civilization.com/assets/og-kid.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+<style>
+:root{--bg:#fffdf8;--ink:#4a3a2c;--sub:#7d6a55;--gold:#c9a050;--line:#ead9b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Georgia,"Times New Roman",serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 56px}
+.hero{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 20%;border-radius:0 0 22px 22px}
+h1{font-size:32px;line-height:1.15;margin:24px 0 6px;text-wrap:balance}
+.sub{color:var(--sub);margin:0 0 18px;text-wrap:balance}
+ol{list-style:none;margin:0;padding:0}
+li{margin:0 0 10px}
+.k{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.k b{flex:none;width:32px;height:32px;border-radius:50%;background:#fbf0d5;color:#7a5a1c;font-size:16px;line-height:32px;text-align:center}
+.k span{padding-top:2px}
+.k:focus-visible,.go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.k[aria-expanded=true]{border-color:var(--gold);background:#fffaf0;border-radius:16px 16px 0 0}
+.k[aria-expanded=true] b{background:var(--gold);color:#fff}
+.r{border:1px solid var(--gold);border-top:0;border-radius:0 0 16px 16px;background:#fffaf0;padding:4px 18px 20px}
+.r small{display:block;color:var(--sub);font-size:15px}
+.r strong{display:block;font-size:22px;line-height:1.3;margin:2px 0 2px}
+.r em{color:var(--sub);font-size:15px}
+.go{display:block;margin-top:16px;background:#8a6424;color:#fff;text-decoration:none;text-align:center;border-radius:999px;padding:13px 18px;font-weight:700}
+.note{font-size:14px;color:var(--sub);margin-top:26px}
+.home{display:inline-block;margin-top:10px;font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body>
+<img class="hero" src="/assets/kid-hero.jpg" width="1120" height="630" alt="A watercolor drawing of a child in a red scarf, smiling at you at dusk">
+<main class="wrap">
+<h1>Which kid were you?</h1>
+<p class="sub">Tap the one that sounds most like you as a kid.</p>
+<ol id="list"></ol>
+<p class="note">This quiz is a fun way to learn a little about yourself. It’s for educational purposes only. It’s not a medical or psychological test.</p>
+<a class="home" href="/en/">Frequency Civilization</a>
+</main>
+<script>
+const KIDS=[
+ ['You knew your parents had been fighting before anyone said a word.','Sensing what others leave unsaid','The Empath'],
+ ['You were the quiet kid nobody had to worry about.','Helping the people around you feel at ease','The Stabilizer'],
+ ['You kept asking “Why?” until the grown-ups ran out of answers.','Turning hurt into strength','The Transformer'],
+ ['Your hand always went up first. They told you to slow down.','Getting things moving','The Mover'],
+ ['You got everyone to play together.','Connecting everyone together','The Integrator'],
+ ['You were the one your friends told their secrets to.','Making relationships gentle','The Mirror'],
+ ['You sorted your toys into neat little groups. Adults called you organized and stubborn.','Turning chaos into structure','The Architect'],
+ ['You felt the mood shift before the adults did, then went off by yourself.','Feeling things a step ahead of others','The Intuitive'],
+ ['You kept a diary, collected things, and remembered everyone’s birthday.','Remembering what matters and seeing the patterns','The Recorder'],
+ ['You took things apart to see how they worked, then put them back together.','Turning ideas into tools','The Connector'],
+ ['You made up games about the future, and everyone followed your lead.','Seeing paths that don’t exist yet','The Navigator'],
+ ['You couldn’t sit still. The second music came on, you started moving.','Setting the rhythm for everyone','The Rhythm Keeper']
+];
+/* Remember which post a visitor came from (a short code only, no personal data) */
+let from='kid';
+try{const q=new URLSearchParams(location.search).get('from')||'';if(/^[a-z0-9_-]{1,24}$/i.test(q))from=q;localStorage.setItem('fc_from',from+'|'+Date.now())}catch(e){}
+const list=document.getElementById('list');
+KIDS.forEach((k,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('span');
+  b.className='k';b.type='button';b.setAttribute('aria-expanded','false');n.textContent=i+1;s.textContent=k[0];b.append(n,s);li.append(b);list.append(li);
+  b.onclick=()=>{
+    const open=b.getAttribute('aria-expanded')==='true';
+    list.querySelectorAll('.r').forEach(x=>x.remove());list.querySelectorAll('.k').forEach(x=>x.setAttribute('aria-expanded','false'));
+    if(open)return;
+    b.setAttribute('aria-expanded','true');
+    const r=document.createElement('div');r.className='r';
+    r.innerHTML='<small>What that kid might be good at today</small><strong></strong><em></em><a class="go">Take the free 5-minute quiz</a>';
+    r.querySelector('strong').textContent=k[1];r.querySelector('em').textContent=k[2];
+    r.querySelector('a').href='/en/test?from='+encodeURIComponent(from);
+    li.append(r);gtag('event','kid_pick',{kid_number:i+1});
+  };
+});
+</script>
+</body>
+</html>
