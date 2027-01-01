@@ -41,6 +41,15 @@
     }).then(function(r){ if(!r.ok) throw new Error('rpc ' + r.status); return r.json(); });
   }
 
+  /* 網址帶 ?from=代號 時記下是從哪一則內容來的（只有代號，不含個人資料），同一次瀏覽換頁也留著 */
+  const FROM = (function(){
+    try{
+      const q = new URLSearchParams(location.search).get('from') || '';
+      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
+      return sessionStorage.getItem('fc_from') || '';
+    }catch(e){ return ''; }
+  })();
+
   /* (comment translated from Chinese source) */
   function trackResult(test, data){
     try{
@@ -56,7 +65,7 @@
         phrase_code: data.phrase || null,
         email: getEmail() || null,
         referrer: document.referrer || null,
-        page: location.pathname,
+        page: location.pathname + (FROM ? '?from=' + FROM : ''),
         ua: navigator.userAgent.slice(0, 250)
       }).catch(()=>{});
     }catch(e){}

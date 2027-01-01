@@ -45,6 +45,15 @@
     }).then(function(r){ if(!r.ok) throw new Error('rpc ' + r.status); return r.json(); });
   }
 
+  /* 网址带 ?from=代号 时记下是从哪一则内容来的（只有代号，不含个人资料），同一次浏览换页也留着 */
+  const FROM = (function(){
+    try{
+      const q = new URLSearchParams(location.search).get('from') || '';
+      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
+      return sessionStorage.getItem('fc_from') || '';
+    }catch(e){ return ''; }
+  })();
+
   /* 测验完成：匿名先收一笔（就算不留 email，数据也不会流失） */
   function trackResult(test, data){
     try{
@@ -60,7 +69,7 @@
         phrase_code: data.phrase || null,
         email: getEmail() || null,
         referrer: document.referrer || null,
-        page: location.pathname,
+        page: location.pathname + (FROM ? '?from=' + FROM : ''),
         ua: navigator.userAgent.slice(0, 250)
       }).catch(()=>{});
     }catch(e){}
