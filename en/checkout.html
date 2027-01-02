@@ -46,7 +46,8 @@
     <p class="pay-tip" data-pay-miss="drive" hidden>You haven’t taken the <a href="test-drive.html">Inner Drive</a> test yet. Chapter 3 uses it, so we recommend taking it before you buy. It’s free and takes about 5 minutes. If you buy now, that part of Chapter 3 will be a reflection question instead. Taking the test later won’t change this report.</p>
     <p class="pay-tip" data-pay-miss="arch" hidden>You haven’t taken the <a href="test-archetype.html">Inner Archetype</a> test yet. Chapter 3 uses it, so we recommend taking it before you buy. It’s free and takes about 3 minutes. If you buy now, that part of Chapter 3 will be a reflection question instead. Taking the test later won’t change this report.</p>
 
-    <form id="payForm" novalidate data-why-noresult="We can’t create your order without your Root Code Test result." data-why-server="We couldn’t create your order. Please try again in a moment." data-why-notready="This report is currently unavailable, so we’re not accepting payment for it." data-why-email-empty="Enter your email address." data-why-email-bad="Please enter a valid email address." data-why-agree="Tick the box to agree before paying.">
+    <section class="pay-card" id="payPaused"><p><b>We’re rewriting this report, so it isn’t on sale right now.</b></p><p>If you’ve already bought it, you can still <a href="my-report.html">open your report</a>.</p></section>
+    <form id="payForm" data-paused hidden novalidate data-why-noresult="We can’t create your order without your Root Code Test result." data-why-server="We couldn’t create your order. Please try again in a moment." data-why-notready="This report is currently unavailable, so we’re not accepting payment for it." data-why-email-empty="Enter your email address." data-why-email-bad="Please enter a valid email address." data-why-agree="Tick the box to agree before paying.">
       <div class="pay-field">
         <label for="payEmail">Email address (required)</label>
         <input type="email" id="payEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="payEmailHint">
@@ -76,6 +77,6 @@
     </div>
   </div>
 </footer>
-<script src="../pay.js?v=20270102a"></script>
+<script src="../pay.js?v=20270103b"></script>
 </body>
 </html>

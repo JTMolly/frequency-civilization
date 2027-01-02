@@ -14,6 +14,7 @@
   var page = /^zh-?(hans|cn)/i.test(lang) ? '../first-reader.html' : 'first-reader.html';
   FC.rpc('first_reader_open').then(function(open){
     if(open !== true) return;
+    window.fcFirstReader = true;
     ['ppBuy', 'ppBar'].forEach(function(id){
       var box = document.getElementById(id); if(!box) return;
       var a = box.tagName === 'A' ? box : box.querySelector('a'); if(!a) return;
@@ -23,6 +24,7 @@
     });
     var small = document.querySelector('.pp-buy-row .pp-small');
     if(small) small.textContent = t[2];
+    if(window.fcLastRoot && window.fcReportPreview) window.fcReportPreview(window.fcLastRoot);
     Array.prototype.forEach.call(document.querySelectorAll('.pp-miss'), function(p){ p.style.display = ''; });
     var chain = document.getElementById('chain');
     if(chain && !document.getElementById('ppBuy')){

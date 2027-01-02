@@ -144,7 +144,16 @@
     document.body.appendChild(f);
     f.submit();
   }
-  if(form){
+  /* 暫停販售：表單帶 data-paused 時只顯示說明，不能送單 */
+  var PAUSED = !!(form && form.hasAttribute('data-paused'));
+  if(PAUSED){
+    form.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('.pay-tip, .pay-card:not(#payPaused)'), function(el){ el.hidden = true; });
+    var h = document.querySelector('.pay-main h1');
+    if(h) h.hidden = true;
+    form.querySelectorAll('input, button').forEach(function(el){ el.disabled = true; });
+  }
+  if(form && !PAUSED){
     loadDraft();
     refresh();
     ['input', 'change'].forEach(function(ev){

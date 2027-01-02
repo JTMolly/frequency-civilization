@@ -32,6 +32,7 @@
  }
 };
   /* 頁面上的 #paidPreview：有語根結果才顯示，試讀換成這個人自己的主語根 */
+  var PAUSED = true;   /* 報告改寫中，先不賣；改好後設回 false */
   window.fcReportPreview = function(top){
     var box = document.getElementById('paidPreview'), p = document.getElementById('ppSample');
     var t = S[document.documentElement.lang === 'en' ? 'en' : 'zh'][top];
@@ -50,6 +51,8 @@
       nx.querySelector('[data-pp-min]').textContent = ar ? '5' : '3';
       box.classList.toggle('pp-wait', !!miss);
     }
+    window.fcLastRoot = top;
+    if(PAUSED && !window.fcFirstReader) return;
     box.classList.remove('hidden');
   };
 })();

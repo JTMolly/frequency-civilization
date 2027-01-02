@@ -46,7 +46,8 @@
     <p class="pay-tip" data-pay-miss="drive" hidden><a href="test-drive.html">內在動力</a>這一關還沒做，報告第三章會用到。建議先做完再買，約 5 分鐘，免費。現在買也可以，第三章那一段會換成讓你自己想一想的問題。之後補做測驗，這份報告也不會更新。</p>
     <p class="pay-tip" data-pay-miss="arch" hidden><a href="test-archetype.html">內在原型</a>這一關還沒做，報告第三章會用到。建議先做完再買，約 3 分鐘，免費。現在買也可以，第三章那一段會換成讓你自己想一想的問題。之後補做測驗，這份報告也不會更新。</p>
 
-    <form id="payForm" novalidate data-why-noresult="這個瀏覽器裡還沒有語根測驗結果，沒辦法下單。" data-why-server="現在沒辦法建立訂單，請稍後再試。" data-why-notready="目前沒辦法提供這份報告，所以暫時不接受付款。" data-why-email-empty="請先填 email。" data-why-email-bad="這個 email 的格式不對，請再看一次。" data-why-agree="請先勾選同意，才能付款。">
+    <section class="pay-card" id="payPaused"><p><b>這份報告正在重寫，先暫停販售。</b></p><p>已經買過的人，還是可以<a href="my-report.html">打開自己的報告</a>。</p></section>
+    <form id="payForm" data-paused hidden novalidate data-why-noresult="這個瀏覽器裡還沒有語根測驗結果，沒辦法下單。" data-why-server="現在沒辦法建立訂單，請稍後再試。" data-why-notready="目前沒辦法提供這份報告，所以暫時不接受付款。" data-why-email-empty="請先填 email。" data-why-email-bad="這個 email 的格式不對，請再看一次。" data-why-agree="請先勾選同意，才能付款。">
       <div class="pay-field">
         <label for="payEmail">Email（必填）</label>
         <input type="email" id="payEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="payEmailHint">
@@ -76,6 +77,6 @@
     </div>
   </div>
 </footer>
-<script src="pay.js?v=20270102a"></script>
+<script src="pay.js?v=20270103b"></script>
 </body>
 </html>
