@@ -41,6 +41,15 @@
     function has(k){ try{ return !!localStorage.getItem(k); }catch(e){ return false; } }
     var dr = has('fc_result_drive'), ar = has('fc_result_archetype'), miss = !dr && !ar ? 'both' : (!dr ? 'drive' : (!ar ? 'arch' : ''));
     Array.prototype.forEach.call(box.querySelectorAll('[data-pp-miss]'), function(el){ el.hidden = el.getAttribute('data-pp-miss') !== miss; });
+    /* 還有關卡沒做：第一顆按鈕是下一關，買報告退成第二顆 */
+    var nx = document.getElementById('ppNext');
+    if(nx){
+      nx.hidden = !miss;
+      nx.setAttribute('href', ar ? 'test-drive.html' : 'test-archetype.html');
+      nx.querySelector('[data-pp-no]').textContent = ar ? '3' : '2';
+      nx.querySelector('[data-pp-min]').textContent = ar ? '5' : '3';
+      box.classList.toggle('pp-wait', !!miss);
+    }
     box.classList.remove('hidden');
   };
 })();

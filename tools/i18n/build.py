@@ -32,7 +32,7 @@ NOTES_HIDDEN = os.path.isdir('_hidden_notes')
 
 
 # 付款三頁（結帳、付款狀態、我的報告）只有繁中和英文，en/ 底下那份另外做好；build 不碰，也不產生簡中版。
-PAY_PAGES = ('checkout.html', 'status.html', 'my-report.html')
+PAY_PAGES = ('checkout.html', 'status.html', 'my-report.html', 'first-reader.html')
 # 只有英文的單頁，build 不碰。
 EN_ONLY = ('kid.html',)
 

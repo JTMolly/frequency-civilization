@@ -143,7 +143,7 @@ main{padding:120px 0 90px;min-height:100vh}
 
 
 
-<link rel="stylesheet" href="pay.css?v=20270102a">
+<link rel="stylesheet" href="pay.css?v=20270103a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 </head>
 <body>
@@ -227,6 +227,11 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="mt" id="mtext"></div>
       <div class="mc" id="mcode"></div>
     </div>
+    <div id="gateBox"></div>
+    <div id="deep" class="hidden">
+      <div class="bars" id="bars"></div>
+      <div class="second" id="rsecond"></div>
+    </div>
     <!-- pay-preview -->
     <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
       <div class="pp-kicker">完整報告</div>
@@ -236,10 +241,11 @@ main{padding:120px 0 90px;min-height:100vh}
         <div class="pp-sample-h">先看一段你的第一章</div>
         <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
       </div>
-      <p class="pp-miss" data-pp-miss="both" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>和<a href="test-archetype.html">內在原型</a>的結果。這兩關都免費，做完大約要 8 分鐘，建議先做完再買。</p>
-      <p class="pp-miss" data-pp-miss="drive" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>的結果。這一關免費，約 5 分鐘，建議先做完再買。</p>
-      <p class="pp-miss" data-pp-miss="arch" hidden>報告第三章會用到<a href="test-archetype.html">內在原型</a>的結果。這一關免費，約 3 分鐘，建議先做完再買。</p>
+      <p class="pp-miss" data-pp-miss="both" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>和<a href="test-archetype.html">內在原型</a>的結果。這兩關都免費，做完大約要 8 分鐘。</p>
+      <p class="pp-miss" data-pp-miss="drive" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>的結果。這一關免費，約 5 分鐘。</p>
+      <p class="pp-miss" data-pp-miss="arch" hidden>報告第三章會用到<a href="test-archetype.html">內在原型</a>的結果。這一關免費，約 3 分鐘。</p>
       <div class="pp-buy-row">
+        <a class="btn solid pp-buy pp-next" id="ppNext" href="test-archetype.html" hidden><span class="l1">繼續第 <span data-pp-no>2</span> 關</span><span class="l2">免費・約 <span data-pp-min>3</span> 分鐘</span></a>
         <a class="btn solid pp-buy" id="ppBuy" href="checkout.html"><span class="l1">讀完整報告</span><span class="l2">NT$399・一次付清</span></a>
         <p class="pp-small">報告會用到你剛剛的結果，請用現在這個瀏覽器付款。<br>付款後馬上就能看，連結也會寄到你的信箱。<br><a href="refund.html">退款說明</a>・<a href="full-report.html">報告介紹</a></p>
       </div>
@@ -254,11 +260,6 @@ main{padding:120px 0 90px;min-height:100vh}
     <!-- /pay-preview -->
     <p class="gridline" id="gridline">你已經在頻率網格裡點亮了一格。<a href="grid.html">看看現在亮了多少 →</a></p>
     <div id="chain"></div>
-    <div id="gateBox"></div>
-    <div id="deep" class="hidden">
-      <div class="bars" id="bars"></div>
-      <div class="second" id="rsecond"></div>
-    </div>
     <div id="cardBox" style="margin:30px 0 8px"></div>
     <div class="cta-row">
       <button class="btn" onclick="makeMyCard()">產生我的角色卡</button>
@@ -553,9 +554,10 @@ function render(){
   try{ owned = !!localStorage.getItem('fc_report_access'); }catch(e){}
   function upd(){
     const on = !res.classList.contains('hidden') && !pp.classList.contains('hidden');
+    const wait = pp.classList.contains('pp-wait');
     const r = buy.getBoundingClientRect(), inView = on && r.top < innerHeight && r.bottom > 0;
     const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox';
-    bar.hidden = !on || inView || owned || typing;
+    bar.hidden = !on || wait || inView || owned || typing;
     if(inView && !seen){ seen = true; ev('offer_view'); }
   }
   ['scroll','resize','focusin','focusout'].forEach(n=>addEventListener(n, ()=>setTimeout(upd,0), {passive:true}));
@@ -628,11 +630,12 @@ function fromShared(){
   }
 })();
 </script>
-<script src="report-samples.js?v=20270102a"></script>
+<script src="report-samples.js?v=20270103a"></script>
 <script src="flow.js?v=20270102a"></script>
 <script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root'); showResume();</script>
 <script src="fc.js?v=20270102a"></script>
 <script src="card.js"></script>
+<script src="first-reader.js?v=20270103a"></script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">頻率文明®、語根® 為註冊商標，由頻率文明有限公司營運。</p>
 </body>
 </html>

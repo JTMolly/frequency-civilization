@@ -2,7 +2,8 @@
    1. 章節內容不寫在頁面裡。帶著這台裝置的存取代碼問後端，後端確認有閱讀權限才回四章。
    2. 沒有權限：顯示說明和「用 email 找回」的入口（寄 6 位數找回碼 → 輸入 → 拿到新的存取代碼）。
    3. 後端回來的文字一律用 textContent 放進頁面（當成純文字，不當成 HTML）。
-   回饋和兩格筆記只存在這台裝置的 localStorage。文字都寫在 HTML 裡，這裡不放句子。 */
+   4. 每章的勾選和兩格筆記存在這台裝置。讀者在最後按「送給頻率文明」，才會送出三題和勾選；兩格筆記不送。
+   文字都寫在 HTML 裡，這裡不放句子。 */
 (function(){
   'use strict';
 
@@ -216,6 +217,51 @@
   if(note){
     note.value = state.note;
     note.addEventListener('input', function(){ state.note = note.value; save(); });
+  }
+
+  /* ---------- 讀者回饋：讀者自己按「送出」才會送 ----------
+     送出去的有：三題、每章勾的像不像、語言、同不同意引用。第四章的兩格筆記不送。
+     帶著這台裝置的存取代碼，後端確認讀得到報告才收；沒送成功時，寫的字留在格子裡。 */
+  var talk = document.getElementById('rpTalkForm');
+  if(talk){
+    var fbMeta = document.querySelector('meta[name="fc-feedback-api"]');
+    var fbKey = document.querySelector('meta[name="fc-feedback-key"]');
+    var box = ['rpA1', 'rpA2', 'rpA3'].map(function(id){ return document.getElementById(id); });
+    var quote = document.getElementById('rpQuote'), sendBtn = document.getElementById('rpSend');
+    var mEmpty = document.getElementById('rpTalkEmpty'), mErr = document.getElementById('rpTalkErr'), mOk = document.getElementById('rpTalkOk');
+    if(!state.talk) state.talk = { a: ['', '', ''], q: false };
+    box.forEach(function(t, i){
+      t.value = state.talk.a[i] || '';
+      t.addEventListener('input', function(){ state.talk.a[i] = t.value; save(); mEmpty.hidden = true; });
+    });
+    quote.checked = !!state.talk.q;
+    quote.addEventListener('change', function(){ state.talk.q = quote.checked; save(); });
+    if(state.sent){ talk.hidden = true; mOk.hidden = false; }
+    talk.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(sendBtn.getAttribute('aria-disabled') === 'true') return;
+      var a = box.map(function(t){ return t.value.trim(); });
+      var any = a[0] || a[1] || a[2] || state.fb.c1 || state.fb.c2 || state.fb.c3;
+      mErr.hidden = true; mEmpty.hidden = !!any;
+      if(!any) return;
+      var item = json(ACCESS_KEY);
+      if(!item || !item.access_token || !fbMeta || !fbKey){ mErr.hidden = false; return; }
+      sendBtn.setAttribute('aria-disabled', 'true');
+      fetch(fbMeta.getAttribute('content'), {
+        method: 'POST', cache: 'no-store', credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'apikey': fbKey.getAttribute('content') },
+        body: JSON.stringify({
+          p_token: item.access_token, p_lang: PAGE_LANG,
+          p_ch1: state.fb.c1 || null, p_ch2: state.fb.c2 || null, p_ch3: state.fb.c3 || null,
+          p_a1: a[0] || null, p_a2: a[1] || null, p_a3: a[2] || null, p_quote: quote.checked
+        })
+      }).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(ok){
+        sendBtn.removeAttribute('aria-disabled');
+        if(ok !== true){ mErr.hidden = false; return; }
+        state.sent = true; save();
+        talk.hidden = true; mOk.hidden = false; mOk.focus();
+      }).catch(function(){ sendBtn.removeAttribute('aria-disabled'); mErr.hidden = false; });
+    });
   }
 
   /* ---------- 把免費測驗傳給朋友 ---------- */

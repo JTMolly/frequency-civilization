@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<title>想邀你讀《記得自己》｜頻率文明 Frequency Civilization</title>
+<meta name="robots" content="noindex">
+<meta name="fc-rpc" content="https://ssqozzkhkqxdbqmqamee.supabase.co/rest/v1/rpc/">
+<meta name="fc-rpc-key" content="sb_publishable_3QsVK0QyO9SWOPTo84QZzQ_EDVaNagP">
+<meta property="og:title" content="想邀你讀《記得自己》｜頻率文明">
+<meta property="og:description" content="這 10 份完整報告都免費，做完測驗、留個 email 就能馬上看。">
+<meta property="og:image" content="https://frequency-civilization.com/assets/og-image-gold.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261109a">
+<link rel="stylesheet" href="pay.css?v=20270103a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+</head>
+<body>
+<nav>
+  <div class="nav-in pay-nav">
+    <a class="logo" href="index.html">頻率文明 FREQUENCY CIVILIZATION</a>
+    <div class="pay-lang" aria-label="Language"><a href="first-reader.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant" class="on" aria-current="true">中文</a><span class="sep" aria-hidden="true">｜</span><a href="en/first-reader.html" data-lang="en" hreflang="en" lang="en">EN</a></div>
+  </div>
+</nav>
+
+<main class="pay-main">
+  <div class="pay-wrap">
+    <div class="sec-kicker">第一批讀者</div>
+    <h1>想邀你讀《記得自己》</h1>
+    <p class="rd-open">這 10 份完整報告都免費，做完測驗、留個 email 就能馬上看。</p>
+    <p class="rd-open">讀完以後，有三件事想聽聽你怎麼說。</p>
+
+    <section class="pay-card" aria-labelledby="sumH" id="payResult" hidden>
+      <h2 id="sumH">這份報告會照你的結果寫</h2>
+      <dl class="pay-dl">
+        <div><dt>你的測驗結果</dt><dd>主語根 <span data-pay-root="top"></span><br>副語根 <span data-pay-root="sec"></span></dd></div>
+      </dl>
+    </section>
+
+    <p class="pay-tip" id="payOwned" hidden>這台裝置上已經有一份報告，可以<a href="my-report.html">直接看</a>。</p>
+    <div id="payNoResult" hidden>
+      <p><a class="btn solid pay-btn" href="test.html"><span class="l1">開始免費測驗</span></a></p>
+      <p class="pay-hint">一共 27 題，大約五分鐘。做完後，測驗結果下面會有個按鈕，可以打開報告。以前做過的話，要用當時的裝置和瀏覽器，才找得到結果。</p>
+    </div>
+    <p class="pay-tip" data-pay-miss="both" hidden>你還沒做<a href="test-drive.html">內在動力</a>和<a href="test-archetype.html">內在原型</a>這兩關。兩關加起來大約 8 分鐘，報告第三章會用到這兩關的結果。<br>現在就打開報告也可以。第三章的那兩段會換成幾個留給你想一想的問題。之後再補做，這份報告也不會更新。</p>
+    <p class="pay-tip" data-pay-miss="drive" hidden>你還沒做<a href="test-drive.html">內在動力</a>這一關。大約 5 分鐘，報告第三章會用到這一關的結果。<br>現在就打開報告也可以。第三章的那一段會換成留給你想一想的問題。之後再補做，這份報告也不會更新。</p>
+    <p class="pay-tip" data-pay-miss="arch" hidden>你還沒做<a href="test-archetype.html">內在原型</a>這一關。大約 3 分鐘，報告第三章會用到這一關的結果。<br>現在就打開報告也可以。第三章的那一段會換成留給你想一想的問題。之後再補做，這份報告也不會更新。</p>
+
+    <form id="payForm" data-free novalidate data-why-noresult="這個瀏覽器裡還沒有語根測驗結果，要先做完測驗。" data-why-server="現在沒辦法打開報告，請稍後再試。" data-why-notready="現在沒辦法打開報告，請稍後再試。" data-why-used="這個 email 已經領過一份報告了。你可以到「我的報告」，用同一個 email 找回來。" data-why-email-empty="還要填 email。" data-why-email-bad="這個 email 的格式不對，請再看一次。" data-why-agree="還要勾選同意。">
+      <div class="pay-field">
+        <label for="payEmail">Email（必填）</label>
+        <input type="email" id="payEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="payEmailHint">
+        <p class="pay-hint" id="payEmailHint">換了手機或瀏覽器，都可以用這個 email 找回報告。我們不會因為你這次登記就寄廣告信給你。</p>
+      </div>
+      <label class="pay-agree" for="payAgree">
+        <input type="checkbox" id="payAgree" name="agree">
+        <span>我看過<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>，也同意用這個 email 開通和找回報告。</span>
+      </label>
+      <div class="pay-submit" style="margin-top:24px">
+        <button type="submit" class="btn solid pay-btn" id="payBtn" aria-disabled="true" aria-describedby="payWhy"><span class="l1">打開我的報告</span></button>
+        <p class="pay-why" id="payWhy" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div id="payFull" role="status" hidden>
+      <p>這 10 份報告都有人讀了，你還是可以免費做語根測驗。</p>
+      <p><a class="btn solid pay-btn" href="test.html"><span class="l1">開始免費測驗</span></a></p>
+    </div>
+  </div>
+</main>
+<footer class="pay-foot">
+  <div class="wrap">
+    <div class="legal">
+      本網站所有內容為教育與自我認知工具，不涉及醫療、心理治療或診斷服務。<br>
+      <a href="privacy.html">隱私權政策</a>・<a href="full-report.html">語根完整報告</a>・<a href="refund.html">退款說明</a><br>
+      客服信箱：<span class="addr">frequency.civilization@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<script src="pay.js?v=20270103a"></script>
+</body>
+</html>

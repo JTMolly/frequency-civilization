@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<title>We’d love for you to read Remember Yourself | Frequency Civilization</title>
+<meta name="robots" content="noindex">
+<meta name="fc-rpc" content="https://ssqozzkhkqxdbqmqamee.supabase.co/rest/v1/rpc/">
+<meta name="fc-rpc-key" content="sb_publishable_3QsVK0QyO9SWOPTo84QZzQ_EDVaNagP">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261109a">
+<link rel="stylesheet" href="../pay.css?v=20270103a">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
+</head>
+<body>
+<nav>
+  <div class="nav-in pay-nav">
+    <a class="logo" href="index.html">FREQUENCY CIVILIZATION</a>
+    <div class="pay-lang" aria-label="Language"><a href="../first-reader.html" data-lang="zh-Hant" hreflang="zh-Hant" lang="zh-Hant">中文</a><span class="sep" aria-hidden="true">｜</span><a href="first-reader.html" data-lang="en" hreflang="en" lang="en" class="on" aria-current="true">EN</a></div>
+  </div>
+</nav>
+
+<main class="pay-main">
+  <div class="pay-wrap">
+    <div class="sec-kicker">First readers</div>
+    <h1>We’d love for you to read <i>Remember Yourself</i></h1>
+    <p class="rd-open">The first 10 reports are free, and yours will open as soon as you finish the test and enter your email.</p>
+    <p class="rd-open">Once you’ve read it, there are three things we’d love to hear your thoughts on.</p>
+
+    <section class="pay-card" aria-labelledby="sumH" id="payResult" hidden>
+      <h2 id="sumH">Your report is based on your result</h2>
+      <dl class="pay-dl">
+        <div><dt>Your test result</dt><dd>Primary root <span data-pay-root="top"></span><br>Secondary root <span data-pay-root="sec"></span></dd></div>
+      </dl>
+    </section>
+
+    <p class="pay-tip" id="payOwned" hidden>You already have a report on this device. You can <a href="my-report.html">read it now</a>.</p>
+    <div id="payNoResult" hidden>
+      <p><a class="btn solid pay-btn" href="test.html"><span class="l1">Take the free test</span></a></p>
+      <p class="pay-hint">The test has 27 questions and takes about five minutes. When you’re done, you’ll see a button below your result to open your report. If you’ve taken the test before, you’ll need the same device and browser to find your result.</p>
+    </div>
+    <p class="pay-tip" data-pay-miss="both" hidden>You haven’t taken the <a href="test-drive.html">Inner Drive</a> or <a href="test-archetype.html">Inner Archetype</a> test yet. Chapter 3 uses both. They’re free and take about 8 minutes in total. If you open your report now, those two parts will be reflection questions instead. Taking the tests later won’t change this report.</p>
+    <p class="pay-tip" data-pay-miss="drive" hidden>You haven’t taken the <a href="test-drive.html">Inner Drive</a> test yet. Chapter 3 uses it. It’s free and takes about 5 minutes. If you open your report now, that part will be a reflection question instead. Taking the test later won’t change this report.</p>
+    <p class="pay-tip" data-pay-miss="arch" hidden>You haven’t taken the <a href="test-archetype.html">Inner Archetype</a> test yet. Chapter 3 uses it. It’s free and takes about 3 minutes. If you open your report now, that part will be a reflection question instead. Taking the test later won’t change this report.</p>
+
+    <form id="payForm" data-free novalidate data-why-noresult="We need your Root Code Test result first." data-why-server="We couldn’t open your report. Please try again in a moment." data-why-notready="We couldn’t open your report. Please try again in a moment." data-why-used="A report has already been claimed with this email address. You can find it on the My Report page using the same email address." data-why-email-empty="Enter your email address." data-why-email-bad="Please enter a valid email address." data-why-agree="Tick the box to agree.">
+      <div class="pay-field">
+        <label for="payEmail">Email address (required)</label>
+        <input type="email" id="payEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="payEmailHint">
+        <p class="pay-hint" id="payEmailHint">If you switch phones or browsers, you can use this email address to find your report again. We won’t send you marketing emails just because you signed up here.</p>
+      </div>
+      <label class="pay-agree" for="payAgree">
+        <input type="checkbox" id="payAgree" name="agree">
+        <span>I’ve read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and agree to you using this email to unlock and recover my report.</span>
+      </label>
+      <div class="pay-submit" style="margin-top:24px">
+        <button type="submit" class="btn solid pay-btn" id="payBtn" aria-disabled="true" aria-describedby="payWhy"><span class="l1">Open my report</span></button>
+        <p class="pay-why" id="payWhy" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div id="payFull" role="status" hidden>
+      <p>We’ve found readers for all 10 reports, and you can still take the test for free.</p>
+      <p><a class="btn solid pay-btn" href="test.html"><span class="l1">Take the free test</span></a></p>
+    </div>
+  </div>
+</main>
+<footer class="pay-foot">
+  <div class="wrap">
+    <div class="legal">
+      Everything on this site is an educational, self-knowledge tool. It is not medical care, psychotherapy or a diagnosis.<br>
+      <a href="privacy.html">Privacy Policy</a>・<a href="full-report.html">Full Root Report</a>・<a href="refund.html">Refunds</a><br>
+      Support: <span class="addr">frequency.civilization@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<script src="../pay.js?v=20270103a"></script>
+</body>
+</html>

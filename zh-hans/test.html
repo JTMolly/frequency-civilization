@@ -143,7 +143,7 @@ main{padding:120px 0 90px;min-height:100vh}
 
 
 
-<link rel="stylesheet" href="../pay.css?v=20270102a">
+<link rel="stylesheet" href="../pay.css?v=20270103a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 <script>(function(){var P=[["\u884c\u52a8\u8005", "\u884c\u52d5\u8005"], ["\u7597\u6108\u8005", "\u7642\u7652\u8005"], ["\u6559\u5bfc\u8005", "\u6559\u5c0e\u8005"], ["\u611f\u5e94\u8005", "\u611f\u61c9\u8005"], ["\u6d1e\u89c1\u8005", "\u6d1e\u898b\u8005"], ["\u955c\u9762\u8005", "\u93e1\u9762\u8005"], ["\u7597\u6108", "\u7642\u7652"], ["\u63a2\u7d22", "\u63a2\u7d22"], ["\u670d\u52a1", "\u670d\u52d9"], ["\u5b88\u62a4", "\u5b88\u8b77"], ["\u7a81\u7834", "\u7a81\u7834"], ["\u521b\u9020", "\u5275\u9020"], ["\u4f20\u9012", "\u50b3\u905e"], ["\u5171\u9e23", "\u5171\u9cf4"]];function s2t(v){P.forEach(function(p){v=v.split(p[0]).join(p[1]);});return v;}function t2s(v){P.forEach(function(p){v=v.split(p[1]).join(p[0]);});return v;}window.FC_CANON=function(o){return JSON.parse(s2t(JSON.stringify(o)));};window.FC_T2S=function(o){return JSON.parse(t2s(JSON.stringify(o)));};var S=Storage.prototype,g=S.getItem,st=S.setItem;S.getItem=function(k){var v=g.call(this,k);return (v&&/^fc_result_/.test(k))?t2s(v):v;};S.setItem=function(k,v){return st.call(this,k,/^fc_result_/.test(k)?s2t(String(v)):v);};})();</script>
 </head>
@@ -228,6 +228,11 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="mt" id="mtext"></div>
       <div class="mc" id="mcode"></div>
     </div>
+    <div id="gateBox"></div>
+    <div id="deep" class="hidden">
+      <div class="bars" id="bars"></div>
+      <div class="second" id="rsecond"></div>
+    </div>
     <!-- pay-preview -->
     <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
       <div class="pp-kicker">完整报告</div>
@@ -237,10 +242,11 @@ main{padding:120px 0 90px;min-height:100vh}
         <div class="pp-sample-h">先看一段你的第一章</div>
         <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
       </div>
-      <p class="pp-miss" data-pp-miss="both" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>和<a href="test-archetype.html">内在原型</a>的结果。这两关都免费，做完大约要 8 分钟，建议先做完再买。</p>
-      <p class="pp-miss" data-pp-miss="drive" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>的结果。这一关免费，约 5 分钟，建议先做完再买。</p>
-      <p class="pp-miss" data-pp-miss="arch" hidden>报告第三章会用到<a href="test-archetype.html">内在原型</a>的结果。这一关免费，约 3 分钟，建议先做完再买。</p>
+      <p class="pp-miss" data-pp-miss="both" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>和<a href="test-archetype.html">内在原型</a>的结果。这两关都免费，做完大约要 8 分钟。</p>
+      <p class="pp-miss" data-pp-miss="drive" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>的结果。这一关免费，约 5 分钟。</p>
+      <p class="pp-miss" data-pp-miss="arch" hidden>报告第三章会用到<a href="test-archetype.html">内在原型</a>的结果。这一关免费，约 3 分钟。</p>
       <div class="pp-buy-row">
+        <a class="btn solid pp-buy pp-next" id="ppNext" href="test-archetype.html" hidden><span class="l1">继续第 <span data-pp-no>2</span> 关</span><span class="l2">免费・约 <span data-pp-min>3</span> 分钟</span></a>
         <a class="btn solid pp-buy" id="ppBuy" href="../checkout.html"><span class="l1">读完整报告</span><span class="l2">NT$399・一次付清</span></a>
         <p class="pp-small">报告会用到你刚刚的结果，请用现在这个浏览器付款。<br>付款后马上就能看，连结也会寄到你的信箱。<br><a href="refund.html">退款说明</a>・<a href="full-report.html">报告介绍</a></p>
       </div>
@@ -255,11 +261,6 @@ main{padding:120px 0 90px;min-height:100vh}
     <!-- /pay-preview -->
     <p class="gridline" id="gridline">你已经在频率网格里点亮了一格。<a href="grid.html">看看现在亮了多少 →</a></p>
     <div id="chain"></div>
-    <div id="gateBox"></div>
-    <div id="deep" class="hidden">
-      <div class="bars" id="bars"></div>
-      <div class="second" id="rsecond"></div>
-    </div>
     <div id="cardBox" style="margin:30px 0 8px"></div>
     <div class="cta-row">
       <button class="btn" onclick="makeMyCard()">产生我的角色卡</button>
@@ -554,9 +555,10 @@ function render(){
   try{ owned = !!localStorage.getItem('fc_report_access'); }catch(e){}
   function upd(){
     const on = !res.classList.contains('hidden') && !pp.classList.contains('hidden');
+    const wait = pp.classList.contains('pp-wait');
     const r = buy.getBoundingClientRect(), inView = on && r.top < innerHeight && r.bottom > 0;
     const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox';
-    bar.hidden = !on || inView || owned || typing;
+    bar.hidden = !on || wait || inView || owned || typing;
     if(inView && !seen){ seen = true; ev('offer_view'); }
   }
   ['scroll','resize','focusin','focusout'].forEach(n=>addEventListener(n, ()=>setTimeout(upd,0), {passive:true}));
@@ -629,11 +631,12 @@ function fromShared(){
   }
 })();
 </script>
-<script src="report-samples.js?v=20270102a"></script>
+<script src="report-samples.js?v=20270103a"></script>
 <script src="flow.js?v=20270102a"></script>
 <script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root'); showResume();</script>
 <script src="fc.js?v=20270102a"></script><script>if(window.FC&&window.FC_T2S){var _rpc=FC.rpc;FC.rpc=function(n,a){return _rpc(n,a).then(function(d){return FC_T2S(d);});};}</script>
 <script src="card.js"></script>
+<script src="../first-reader.js?v=20270103a"></script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">频率文明®、语根® 为注册商标，由频率文明有限公司营运。</p>
 </body>
 </html>

@@ -34,10 +34,10 @@
   }
 
   /* 網站統計：只記「發生了什麼」和來源代號，不帶信箱、訂單編號或測驗結果 */
-  function track(name){
+  function track(name, free){
     var src = (get('localStorage', 'fc_from') || '').split('|');
     src = /^[a-z0-9_-]{1,24}$/i.test(src[0]) && Date.now() - Number(src[1]) < 30 * 864e5 ? src[0] : 'none';
-    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { value: PRODUCT.amount, currency: PRODUCT.currency, src: src }); }catch(e){}
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, free ? { src: src } : { value: PRODUCT.amount, currency: PRODUCT.currency, src: src }); }catch(e){}
   }
 
   function priceText(){
@@ -58,6 +58,21 @@
   var btn = document.getElementById('payBtn');
   var why = document.getElementById('payWhy');
   var busy = false;
+  /* 第一批讀者領取頁：同一張表單，不付款。下單後直接請後端開通，額滿就照實說 */
+  var rpcMeta = document.querySelector('meta[name="fc-rpc"]'), keyMeta = document.querySelector('meta[name="fc-rpc-key"]');
+  var FREE = !!(form && form.hasAttribute('data-free') && rpcMeta && keyMeta);
+  function rpc(name, args){
+    return fetch(rpcMeta.getAttribute('content') + name, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': keyMeta.getAttribute('content') },
+      body: JSON.stringify(args || {}), cache: 'no-store', credentials: 'omit'
+    }).then(function(r){ if(!r.ok) throw new Error('rpc'); return r.json(); });
+  }
+  function showFull(){
+    form.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('.pay-tip, .rd-open, #payResult, #payNoResult'), function(el){ el.hidden = true; });
+    var f = document.getElementById('payFull');
+    if(f) f.hidden = false;
+  }
 
   function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
@@ -139,6 +154,7 @@
     var snap0 = snapshot();
     var noResult = document.getElementById('payNoResult');
     if(noResult) noResult.hidden = !!snap0;
+    if(FREE && !snap0) form.hidden = true;   /* 領取頁：還沒做測驗，先只給「開始測驗」 */
     if(snap0){
       var box = document.getElementById('payResult');
       if(box){
@@ -167,7 +183,7 @@
       busy = true;
       refresh();
       saveDraft();
-      track('purchase_click');
+      track(FREE ? 'reader_claim' : 'purchase_click', FREE);
       var body = { email: email.value.trim(), agree: true, lang: PAGE_LANG, snapshot: snap };
       var sid = get('localStorage', 'fc_sid');
       if(sid) body.session_id = sid;
@@ -177,12 +193,28 @@
           failWith((res.body && why[res.body.error]) || 'data-why-server');
           return;
         }
-        set('localStorage', PENDING_KEY, JSON.stringify({ order_no: res.body.order_no, access_token: res.body.access_token, lang: PAGE_LANG }));
+        var item = JSON.stringify({ order_no: res.body.order_no, access_token: res.body.access_token, lang: PAGE_LANG });
+        if(FREE){
+          return rpc('claim_first_reader', { p_token: res.body.access_token }).then(function(got){
+            if(got === 'full'){ busy = false; showFull(); return; }
+            if(got === 'used'){ failWith('data-why-used'); return; }
+            if(got !== 'ok'){ failWith('data-why-server'); return; }
+            set('localStorage', ACCESS_KEY, item);
+            del('sessionStorage', DRAFT_KEY);
+            window.location.href = 'my-report.html';
+          });
+        }
+        set('localStorage', PENDING_KEY, item);
         /* 拿到就馬上送：付款頁只接受 120 秒內產生的資料 */
         postToGateway(res.body.gateway);
       }).catch(function(){ failWith('data-why-server'); });
     });
-    track('begin_checkout');
+    if(FREE){
+      var from = (/[?&]from=([a-z0-9_-]{1,24})(&|$)/i.exec(window.location.search) || [])[1];
+      if(from) set('localStorage', 'fc_from', from + '|' + Date.now());
+      rpc('first_reader_open').then(function(open){ if(open === false) showFull(); }).catch(function(){});
+    }
+    track(FREE ? 'reader_view' : 'begin_checkout', FREE);
   }
 
   /* ---------- 付款狀態頁：問後端，後端說付了才顯示成功 ---------- */

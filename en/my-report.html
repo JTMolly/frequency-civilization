@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<meta name="fc-feedback-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/rest/v1/rpc/submit_report_feedback">
+<meta name="fc-feedback-key" content="sb_publishable_3QsVK0QyO9SWOPTo84QZzQ_EDVaNagP">
 <title>My Report | Frequency Civilization</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -12,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=20261109a">
-<link rel="stylesheet" href="../pay.css?v=20270102a">
+<link rel="stylesheet" href="../pay.css?v=20270103a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
 </head>
@@ -99,7 +101,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">This sounds like me</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">Not quite</button>
         </div>
-        <p class="done" hidden>Saved on this device only.</p>
+        <p class="done" hidden>Saved. We only see it if you press “Send to Frequency Civilization” at the end.</p>
       </div>
     </article>
 
@@ -113,7 +115,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">This sounds like me</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">Not quite</button>
         </div>
-        <p class="done" hidden>Saved on this device only.</p>
+        <p class="done" hidden>Saved. We only see it if you press “Send to Frequency Civilization” at the end.</p>
       </div>
     </article>
 
@@ -127,7 +129,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">This sounds like me</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">Not quite</button>
         </div>
-        <p class="done" hidden>Saved on this device only.</p>
+        <p class="done" hidden>Saved. We only see it if you press “Send to Frequency Civilization” at the end.</p>
       </div>
     </article>
 
@@ -144,6 +146,22 @@
         <p class="pay-hint">Both boxes are optional. What you write stays on this device and is not sent anywhere.</p>
       </div>
     </article>
+
+    <section class="rp-ch rp-talk" id="rpTalk" aria-labelledby="rpTalkH">
+      <h2 id="rpTalkH">What Did You Think?</h2>
+      <p class="rp-lede">You can answer whichever questions you like, or skip all three.</p>
+      <form id="rpTalkForm" novalidate>
+        <div class="rp-field"><label for="rpA1">Was there a part that made you pause as you read?</label><textarea id="rpA1" rows="2" maxlength="600" class="short"></textarea></div>
+        <div class="rp-field"><label for="rpA2">Was there anything that didn’t sound like you or made you want to close the page?</label><textarea id="rpA2" rows="2" maxlength="600" class="short"></textarea></div>
+        <div class="rp-field"><label for="rpA3">Do you think this report is worth NT$399, and why or why not?</label><textarea id="rpA3" rows="2" maxlength="600" class="short"></textarea></div>
+        <label class="rp-quote" for="rpQuote"><input type="checkbox" id="rpQuote"><span>You can quote what I wrote as long as you leave out my name.</span></label>
+        <button type="submit" class="btn pay-btn" id="rpSend">Send to Frequency Civilization</button>
+        <p class="pay-hint">This sends your answers, the “This sounds like me / Not quite” choices above, and which report they belong to. The two boxes in Chapter 4 are not sent.</p>
+        <p class="pay-hint rp-msg" id="rpTalkEmpty" role="status" hidden>There’s nothing to send yet.</p>
+        <p class="pay-hint rp-msg" id="rpTalkErr" role="status" hidden>That didn’t go through. Your words are still here. Please try again in a moment, or write to frequency.civilization@gmail.com.</p>
+      </form>
+      <p class="rp-done-msg" id="rpTalkOk" role="status" tabindex="-1" hidden>We got your feedback. Thanks for taking the time to write to us.</p>
+    </section>
 
     <div class="rp-end">
       <div class="rp-more">
@@ -165,7 +183,7 @@
     </div>
   </div>
 </footer>
-<script src="../report-page.js?v=20270101a"></script>
+<script src="../report-page.js?v=20270103a"></script>
 <script src="../pay.js?v=20270102a"></script>
 </body>
 </html>

@@ -4,6 +4,14 @@
    版面以英文長度為準：文字容器不固定高度、不單行截斷；按鈕可以折成兩行。 */
 
 
+/* 英文的撇號和引號：中文字型會把它們畫成全形、後面空一大格，這四個字改用英文字型 */
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:300;src:local('Helvetica Neue'),local('Roboto'),local('Arial');unicode-range:U+2018-2019,U+201C-201D}
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:400;src:local('Helvetica Neue'),local('Roboto'),local('Arial');unicode-range:U+2018-2019,U+201C-201D}
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:500;src:local('Helvetica Neue'),local('Roboto'),local('Arial');unicode-range:U+2018-2019,U+201C-201D}
+@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:400;src:local('Georgia'),local('Noto Serif'),local('Times New Roman');unicode-range:U+2018-2019,U+201C-201D}
+@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:500;src:local('Georgia'),local('Noto Serif'),local('Times New Roman');unicode-range:U+2018-2019,U+201C-201D}
+@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:600;src:local('Georgia'),local('Noto Serif'),local('Times New Roman');unicode-range:U+2018-2019,U+201C-201D}
+
 /* ---------- 語言切換（頁首右上：中文｜EN） ---------- */
 .pay-lang{display:flex;align-items:center;gap:6px;font-size:13.5px;letter-spacing:.06em;white-space:nowrap;margin-left:auto}
 .pay-lang a{color:var(--muted);padding:6px 4px;text-decoration:none}
@@ -43,6 +51,9 @@ nav .nav-in.pay-nav .pay-lang{position:static;flex:0 0 auto}
 .pp-buy-row{text-align:center;margin-top:6px}
 .pp-buy .l1{display:block}
 .pp-buy .l2{display:block;font-size:.8em;letter-spacing:.14em;opacity:.9;margin-top:2px}
+.pp-next{margin-bottom:12px}
+.pp-wait .pp-buy-row{display:flex;flex-direction:column;align-items:center}
+.pp-wait #ppBuy{background:none;color:var(--gold-soft);font-weight:400}
 .pp-small{font-size:13px !important;color:var(--muted);text-align:center;margin:14px 0 0 !important;line-height:1.8 !important}
 .pp-small a{text-decoration:underline}
 .pp .pp-miss{font-size:14px;color:var(--muted);margin:0 0 16px}
@@ -165,6 +176,14 @@ html[lang="en"] .rp-say p{line-height:1.85 !important}
 
 /* 還沒有閱讀權限：只留說明框，結果、目錄、章節都先不顯示 */
 .rp-locked .rp-h,.rp-locked .rp-grid,.rp-locked .rp-toc,.rp-locked .rp-ch,.rp-locked .rp-end{display:none}
+/* 讀者回饋 */
+.rp-quote{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14.5px;line-height:1.7}
+.rp-quote input{flex:0 0 auto;width:22px;height:22px;margin:.1em 0 0;accent-color:var(--gold);cursor:pointer}
+.rp-quote input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rp-quote span{min-width:0;overflow-wrap:anywhere}
+.rp-talk .btn.pay-btn{width:100%;margin:0}
+.rp-msg{color:#8a4b12 !important}
+.rp-done-msg{font-family:'Noto Serif TC',serif;font-size:17px !important;color:var(--gold-soft);outline:none}
 
 /* 結帳頁：提示框 */
 .pay-wrap .pay-tip{border:1px solid var(--gold,#c9a86a);border-radius:8px;background:var(--card,#fff);padding:14px 16px;font-size:15px;line-height:1.85}

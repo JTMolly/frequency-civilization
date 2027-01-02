@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="fc-pay-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/functions/v1/pay">
+<meta name="fc-feedback-api" content="https://ssqozzkhkqxdbqmqamee.supabase.co/rest/v1/rpc/submit_report_feedback">
+<meta name="fc-feedback-key" content="sb_publishable_3QsVK0QyO9SWOPTo84QZzQ_EDVaNagP">
 <title>我的報告｜頻率文明 Frequency Civilization</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -12,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261109a">
-<link rel="stylesheet" href="pay.css?v=20270102a">
+<link rel="stylesheet" href="pay.css?v=20270103a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
 </head>
@@ -99,7 +101,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">像我</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">不太像</button>
         </div>
-        <p class="done" hidden>記下來了，只存在這台裝置。</p>
+        <p class="done" hidden>記下來了。最後按「送給頻率文明」，我們才看得到。</p>
       </div>
     </article>
 
@@ -113,7 +115,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">像我</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">不太像</button>
         </div>
-        <p class="done" hidden>記下來了，只存在這台裝置。</p>
+        <p class="done" hidden>記下來了。最後按「送給頻率文明」，我們才看得到。</p>
       </div>
     </article>
 
@@ -127,7 +129,7 @@
           <button type="button" class="btn pay-btn" data-val="yes" aria-pressed="false">像我</button>
           <button type="button" class="btn pay-btn" data-val="no" aria-pressed="false">不太像</button>
         </div>
-        <p class="done" hidden>記下來了，只存在這台裝置。</p>
+        <p class="done" hidden>記下來了。最後按「送給頻率文明」，我們才看得到。</p>
       </div>
     </article>
 
@@ -144,6 +146,22 @@
         <p class="pay-hint">兩格都可以不填。寫的內容只存在這台裝置，不會送出。</p>
       </div>
     </article>
+
+    <section class="rp-ch rp-talk" id="rpTalk" aria-labelledby="rpTalkH">
+      <h2 id="rpTalkH">讀完了，想聽聽你怎麼想</h2>
+      <p class="rp-lede">想回哪一題都好，三題都跳過也沒關係。</p>
+      <form id="rpTalkForm" novalidate>
+        <div class="rp-field"><label for="rpA1">有沒有哪一段，讓你讀到那裡停了一下？</label><textarea id="rpA1" rows="2" maxlength="600" class="short"></textarea></div>
+        <div class="rp-field"><label for="rpA2">有沒有哪裡讓你覺得「這不像我」，或是想直接關掉？</label><textarea id="rpA2" rows="2" maxlength="600" class="short"></textarea></div>
+        <div class="rp-field"><label for="rpA3">你覺得這份報告值不值 NT$399，為什麼？</label><textarea id="rpA3" rows="2" maxlength="600" class="short"></textarea></div>
+        <label class="rp-quote" for="rpQuote"><input type="checkbox" id="rpQuote"><span>只要不寫出我的名字，你們可以引用我寫的話。</span></label>
+        <button type="submit" class="btn pay-btn" id="rpSend">送給頻率文明</button>
+        <p class="pay-hint">會送出這三題、前面勾的「像我／不太像」，還有這是哪一份報告。上面第四章寫的兩格不會送出。</p>
+        <p class="pay-hint rp-msg" id="rpTalkEmpty" role="status" hidden>還沒有寫或勾任何一格。</p>
+        <p class="pay-hint rp-msg" id="rpTalkErr" role="status" hidden>剛剛沒有送出去，你寫的還在。等一下再試一次，或寄到 frequency.civilization@gmail.com。</p>
+      </form>
+      <p class="rp-done-msg" id="rpTalkOk" role="status" tabindex="-1" hidden>我們收到了，謝謝你花時間寫給我們。</p>
+    </section>
 
     <div class="rp-end">
       <div class="rp-more">
@@ -165,7 +183,7 @@
     </div>
   </div>
 </footer>
-<script src="report-page.js?v=20270101a"></script>
+<script src="report-page.js?v=20270103a"></script>
 <script src="pay.js?v=20270102a"></script>
 </body>
 </html>
