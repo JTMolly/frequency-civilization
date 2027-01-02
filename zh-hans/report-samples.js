@@ -37,6 +37,10 @@
     var t = S[document.documentElement.lang === 'en' ? 'en' : 'zh'][top];
     if(!box || !p || !t) return;
     p.textContent = t;
+    var nm = document.getElementById('ppRoot'); if(nm) nm.textContent = top;
+    function has(k){ try{ return !!localStorage.getItem(k); }catch(e){ return false; } }
+    var dr = has('fc_result_drive'), ar = has('fc_result_archetype'), miss = !dr && !ar ? 'both' : (!dr ? 'drive' : (!ar ? 'arch' : ''));
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pp-miss]'), function(el){ el.hidden = el.getAttribute('data-pp-miss') !== miss; });
     box.classList.remove('hidden');
   };
 })();

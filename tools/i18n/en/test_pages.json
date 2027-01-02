@@ -6,8 +6,6 @@
  "每題都有「這幾個都不像我」，真的不像就選它，不用勉強。": "Every question has a \"none of these sound like me\" option. If none fit, choose it; don't force it.",
  "沒有對錯，也沒有好壞。選「最像你」的反應，而不是「你希望自己是」的樣子。": "There are no right or wrong answers, nothing good or bad. Choose the reaction that is most like you, not the one you wish were you.",
  "憑第一直覺作答，不要想太久。": "Go with your first instinct; don't think too long.",
- "結果會匿名計入": "Results are counted anonymously in the ",
- "的統計，只算人數，不含任何個人資料。": ". Only the number of people is counted, never any personal data.",
  "開始作答": "Begin",
  "本測驗為教育與自我認知工具，不具醫療或心理診斷性質。12 語根是我們整理中的工作模型，仍在持續驗證。": "This test is an educational and self-knowledge tool, not a medical or psychological diagnosis. The 12 Root Codes are a working model that is still being validated. This English version is translated from the Chinese test.",
  "上一題": "Back",
@@ -91,5 +89,18 @@
  "這份測驗": "About this test",
  "每題六個選項。": "Six options per question.",
  "這份測驗會透過 27 題，找出你在感知、決策、互動與創造上最自然的運作模式——你的主語根。": "Through 27 questions, this test finds the way you most naturally operate when you perceive, decide, relate and create: your Primary Root.",
- "27 題，約 5 分鐘，找出你的主語根——你在感知、決策、互動與創造上最自然的運作模式。最後再選一句最像你的頻率任務語。": "27 questions, about 5 minutes, to find your Primary Root: the way you most naturally perceive, decide, relate and create. Then pick the Mission Line that sounds most like you."
+ "27 題，約 5 分鐘，找出你的主語根——你在感知、決策、互動與創造上最自然的運作模式。最後再選一句最像你的頻率任務語。": "27 questions, about 5 minutes, to find your Primary Root: the way you most naturally perceive, decide, relate and create. Then pick the Mission Line that sounds most like you.",
+ "上面是你的免費結果。報告會接著聊": "That was your free result. The report picks up from here with",
+ "你的主語根": "your Primary Root",
+ "在團隊裡最先注意到什麼，同一句話還能怎麼說，什麼會讓你有動力。最後有件小事，這星期就能試試看。": "in a team: what you notice first, how you might say the same thing differently, and what motivates you. It ends with one small thing you can try this week.",
+ "報告第三章會用到": "Chapter three of the report uses your ",
+ "和": " and ",
+ "的結果。這兩關都免費，做完大約要 8 分鐘，建議先做完再買。": " results. Both tests are free and take about 8 minutes together. We suggest finishing them before you buy.",
+ "的結果。這一關免費，約 5 分鐘，建議先做完再買。": " result. This test is free and takes about 5 minutes. We suggest finishing it before you buy.",
+ "的結果。這一關免費，約 3 分鐘，建議先做完再買。": " result. This test is free and takes about 3 minutes. We suggest finishing it before you buy.",
+ "報告會用到你剛剛的結果，請用現在這個瀏覽器付款。": "The report uses the result you just got, so please pay in this same browser.",
+ "付款後馬上就能看，連結也會寄到你的信箱。": "You can read it right after payment, and we also email you the link.",
+ "一共四章，中文版大約 800 到 1,000 字": "Four chapters, about 450 to 650 words in English",
+ "我們會把答案和結果存下來，用來做統計、改進測驗。如果你沒留 email，我們就不知道是誰填的。": "We save your answers and results for statistics and to improve the test. If you have not left an email, we cannot tell who filled it in. The ",
+ "只會公開人數。詳細請看": " only shows how many people there are. Details are in the "
 }

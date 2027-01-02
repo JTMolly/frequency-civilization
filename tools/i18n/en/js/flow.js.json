@@ -9,8 +9,6 @@
  "'什麼在推動我'": "'what moves me'",
  "${s.name.replace('測驗','')}": "${s.name.replace(' Test','')}",
  "<div class=\"flow-kicker\">完整測驗・${n} / 3 關完成</div>": "<div class=\"flow-kicker\">Full test · ${n} of 3 done</div>",
- "三關都完成了。你的完整報告已經可以看，你在 6,336 種組合裡的那一格也亮起來了。": "All three stages are done. Your full report is ready, and your cell among the 6,336 combinations is lit.",
- ">看我的完整報告<": ">See my full report<",
  ">看頻率網格<": ">See the Frequency Grid<",
  "${cur>=0 ? '第 '+(cur+1)+' 關完成。' : ''}下一關：<b>${s.name}</b>——${s.ask}（${s.meta}）": "${cur>=0 ? 'Stage '+(cur+1)+' done. ' : ''}Next: <b>${s.name}</b>: ${s.ask} (${s.meta})",
  ">繼續第 ${nx+1} 關<": ">Continue to stage ${nx+1}<",
@@ -30,5 +28,7 @@
  ">今日點燈<": ">Daily Glow<",
  ">雙人配對卡<": ">Pair Card<",
  "/* 做完語根測驗之後：今日點燈、雙人配對卡；朋友傳來的配對連結，做完測驗後可以回去看 */": "/* after the Root Code Test: Daily Glow and Pair Card; a friend's pairing link can be reopened after the test */",
- "'27 題・約 5 分鐘'": "'27 questions · about 5 min'"
+ "'27 題・約 5 分鐘'": "'27 questions · about 5 min'",
+ "三關都做完了。現在就能免費看你的個人原型報告書。6,336 種組合裡，屬於你的那一格也亮起來了。": "All three stages are done. You can read your personal profile report for free now, and your cell among the 6,336 combinations is lit.",
+ ">看我的個人原型報告書<": ">See my personal profile report<"
 }

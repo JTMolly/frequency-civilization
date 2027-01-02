@@ -33,9 +33,11 @@
     });
   }
 
-  /* 網站統計：只記「發生了什麼」，不帶信箱、訂單編號或測驗結果 */
+  /* 網站統計：只記「發生了什麼」和來源代號，不帶信箱、訂單編號或測驗結果 */
   function track(name){
-    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { value: PRODUCT.amount, currency: PRODUCT.currency }); }catch(e){}
+    var src = (get('localStorage', 'fc_from') || '').split('|');
+    src = /^[a-z0-9_-]{1,24}$/i.test(src[0]) && Date.now() - Number(src[1]) < 30 * 864e5 ? src[0] : 'none';
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { value: PRODUCT.amount, currency: PRODUCT.currency, src: src }); }catch(e){}
   }
 
   function priceText(){

@@ -45,18 +45,22 @@
     }).then(function(r){ if(!r.ok) throw new Error('rpc ' + r.status); return r.json(); });
   }
 
-  /* 網址帶 ?from=代號 時記下是從哪一則內容來的（只有代號，不含個人資料），同一次瀏覽換頁也留著 */
+  /* 網址帶 ?from=代號 時記下是從哪一則內容來的（只有代號，不含個人資料），在這個瀏覽器留 30 天 */
   const FROM = (function(){
     try{
       const q = new URLSearchParams(location.search).get('from') || '';
-      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
+      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); localStorage.setItem('fc_from', q + '|' + Date.now()); return q; }
       const s = sessionStorage.getItem('fc_from');
       if(s) return s;
-      /* 從小遊戲頁另開分頁過來時，用一天內記下的代號 */
       const l = (localStorage.getItem('fc_from') || '').split('|');
-      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 864e5) ? l[0] : '';
+      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 30*864e5) ? l[0] : '';
     }catch(e){ return ''; }
   })();
+
+  /* 網站統計：只記發生了什麼和來源代號，不帶信箱或測驗結果 */
+  function ev(name, test){
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { test: test, src: FROM || 'none' }); }catch(e){}
+  }
 
   /* 測驗完成：匿名先收一筆（就算不留 email，數據也不會流失） */
   function trackResult(test, data){
@@ -96,19 +100,24 @@
   /* email 解鎖門：gateBox＝表單容器、deep＝深度層容器 */
   function resultReady(test, data){
     trackResult(test, data);
+    ev('quiz_complete', test);
+    resultGate(test);
+  }
+  function resultGate(test){
     const gate = document.getElementById('gateBox');
     const deep = document.getElementById('deep');
     if(!gate || !deep) return;
     if(getEmail()){ deep.classList.remove('hidden'); gate.innerHTML=''; return; }
+    const second = {rootcode:'副語根', archetype:'第二原型', drive:'副動力'}[test] || '第二結果';
     gate.innerHTML =
       '<div class="gate">' +
-      '<h3>解鎖你的完整解讀</h3>' +
-      '<p>基本結果免費。留下 email，立即解鎖完整分數分佈與' + ({rootcode:'副語根', archetype:'第二原型', drive:'副動力'}[test] || '第二結果') + '的解讀。</p>' +
+      '<h3>也想看看你的' + second + '嗎？</h3>' +
+      '<p>留下 email，就能看到' + second + '的說明和每一項的分數，一樣免費。</p>' +
       '<form onsubmit="return FC._unlock(this, \'' + test + '\')">' +
       '<input type="text" name="nickname" placeholder="暱稱（選填）">' +
       '<input type="email" name="email" placeholder="你的 email" required>' +
       '<label class="consent"><input type="checkbox" required><span>我同意接收測驗結果與相關內容，並已閱讀<a href="privacy.html" target="_blank">隱私權政策</a>（隨時可取消訂閱）。</span></label>' +
-      '<button class="btn solid" type="submit" style="letter-spacing:.2em">解鎖完整解讀</button>' +
+      '<button class="btn solid" type="submit" style="letter-spacing:.2em">免費看</button>' +
       '<div class="gate-msg"></div>' +
       '</form></div>';
   }
@@ -118,12 +127,12 @@
     const nickname = form.nickname ? form.nickname.value.trim() : '';
     const msg = form.querySelector('.gate-msg');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'email 格式看起來不對，再確認一下？'; return false; }
-    msg.textContent = '解鎖中…';
+    msg.textContent = '打開中…';
     saveEmail(email, 'gate:' + test, nickname).finally(function(){
       const deep = document.getElementById('deep');
       const gate = document.getElementById('gateBox');
       if(deep) deep.classList.remove('hidden');
-      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">已解鎖，謝謝你。</p>';
+      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">打開了，謝謝你。</p>';
       if(deep) deep.scrollIntoView({behavior:'smooth', block:'start'});
     });
     return false;
@@ -142,7 +151,7 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liveTotals); else liveTotals();
 
-  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, _unlock };
+  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, resultGate, ev, _unlock };
 })();
 
 /* footer 電子報訂閱 */

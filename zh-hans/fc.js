@@ -45,18 +45,22 @@
     }).then(function(r){ if(!r.ok) throw new Error('rpc ' + r.status); return r.json(); });
   }
 
-  /* 网址带 ?from=代号 时记下是从哪一则内容来的（只有代号，不含个人资料），同一次浏览换页也留着 */
+  /* 网址带 ?from=代号 时记下是从哪一则内容来的（只有代号，不含个人资料），在这个浏览器留 30 天 */
   const FROM = (function(){
     try{
       const q = new URLSearchParams(location.search).get('from') || '';
-      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
+      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); localStorage.setItem('fc_from', q + '|' + Date.now()); return q; }
       const s = sessionStorage.getItem('fc_from');
       if(s) return s;
-      /* 從小遊戲頁另開分頁過來時，用一天內記下的代號 */
       const l = (localStorage.getItem('fc_from') || '').split('|');
-      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 864e5) ? l[0] : '';
+      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 30*864e5) ? l[0] : '';
     }catch(e){ return ''; }
   })();
+
+  /* 网站统计：只记发生了什么和来源代号，不带信箱或测验结果 */
+  function ev(name, test){
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { test: test, src: FROM || 'none' }); }catch(e){}
+  }
 
   /* 测验完成：匿名先收一笔（就算不留 email，数据也不会流失） */
   function trackResult(test, data){
@@ -96,19 +100,24 @@
   /* email 解锁门：gateBox＝表单容器、deep＝深度层容器 */
   function resultReady(test, data){
     trackResult(test, data);
+    ev('quiz_complete', test);
+    resultGate(test);
+  }
+  function resultGate(test){
     const gate = document.getElementById('gateBox');
     const deep = document.getElementById('deep');
     if(!gate || !deep) return;
     if(getEmail()){ deep.classList.remove('hidden'); gate.innerHTML=''; return; }
+    const second = {rootcode:'副语根', archetype:'第二原型', drive:'副动力'}[test] || '第二结果';
     gate.innerHTML =
       '<div class="gate">' +
-      '<h3>解锁你的完整解读</h3>' +
-      '<p>基本结果免费。留下 email，立即解锁完整分数分布与' + ({rootcode:'副语根', archetype:'第二原型', drive:'副动力'}[test] || '第二结果') + '的解读。</p>' +
+      '<h3>也想看看你的' + second + '吗？</h3>' +
+      '<p>留下 email，就能看到' + second + '的说明和每一项的分数，一样免费。</p>' +
       '<form onsubmit="return FC._unlock(this, \'' + test + '\')">' +
       '<input type="text" name="nickname" placeholder="暱称（选填）">' +
       '<input type="email" name="email" placeholder="你的 email" required>' +
       '<label class="consent"><input type="checkbox" required><span>我同意接收测验结果与相关内容，并已阅读<a href="privacy.html" target="_blank">隐私权政策</a>（随时可取消订阅）。</span></label>' +
-      '<button class="btn solid" type="submit" style="letter-spacing:.2em">解锁完整解读</button>' +
+      '<button class="btn solid" type="submit" style="letter-spacing:.2em">免费看</button>' +
       '<div class="gate-msg"></div>' +
       '</form></div>';
   }
@@ -118,12 +127,12 @@
     const nickname = form.nickname ? form.nickname.value.trim() : '';
     const msg = form.querySelector('.gate-msg');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'email 格式看起来不对，再确认一下？'; return false; }
-    msg.textContent = '解锁中…';
+    msg.textContent = '打开中…';
     saveEmail(email, 'gate:' + test, nickname).finally(function(){
       const deep = document.getElementById('deep');
       const gate = document.getElementById('gateBox');
       if(deep) deep.classList.remove('hidden');
-      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">已解锁，谢谢你。</p>';
+      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">打开了，谢谢你。</p>';
       if(deep) deep.scrollIntoView({behavior:'smooth', block:'start'});
     });
     return false;
@@ -142,7 +151,7 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liveTotals); else liveTotals();
 
-  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, _unlock };
+  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, resultGate, ev, _unlock };
 })();
 
 /* footer 电子报订阅 */

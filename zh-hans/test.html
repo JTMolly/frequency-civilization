@@ -119,6 +119,10 @@ main{padding:120px 0 90px;min-height:100vh}
   .btn{padding:13px 28px}
   .mission{padding:22px 20px}
 }
+#chain .btn.solid,#gateBox .btn.solid{background:none;color:var(--gold-soft);font-weight:400}
+#chain .btn.solid:hover,#gateBox .btn.solid:hover{background:rgba(201,168,106,.16)}
+.resume{max-width:520px;margin:6px auto 30px;padding:20px 20px 24px;border:1px solid rgba(201,168,106,.45);border-radius:10px;text-align:center}
+.resume p{margin:0 0 14px}
 .rlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 <link rel="stylesheet" href="../flow.css?v=20261010f">
@@ -139,7 +143,7 @@ main{padding:120px 0 90px;min-height:100vh}
 
 
 
-<link rel="stylesheet" href="../pay.css?v=20270101a">
+<link rel="stylesheet" href="../pay.css?v=20270102a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 <script>(function(){var P=[["\u884c\u52a8\u8005", "\u884c\u52d5\u8005"], ["\u7597\u6108\u8005", "\u7642\u7652\u8005"], ["\u6559\u5bfc\u8005", "\u6559\u5c0e\u8005"], ["\u611f\u5e94\u8005", "\u611f\u61c9\u8005"], ["\u6d1e\u89c1\u8005", "\u6d1e\u898b\u8005"], ["\u955c\u9762\u8005", "\u93e1\u9762\u8005"], ["\u7597\u6108", "\u7642\u7652"], ["\u63a2\u7d22", "\u63a2\u7d22"], ["\u670d\u52a1", "\u670d\u52d9"], ["\u5b88\u62a4", "\u5b88\u8b77"], ["\u7a81\u7834", "\u7a81\u7834"], ["\u521b\u9020", "\u5275\u9020"], ["\u4f20\u9012", "\u50b3\u905e"], ["\u5171\u9e23", "\u5171\u9cf4"]];function s2t(v){P.forEach(function(p){v=v.split(p[0]).join(p[1]);});return v;}function t2s(v){P.forEach(function(p){v=v.split(p[1]).join(p[0]);});return v;}window.FC_CANON=function(o){return JSON.parse(s2t(JSON.stringify(o)));};window.FC_T2S=function(o){return JSON.parse(t2s(JSON.stringify(o)));};var S=Storage.prototype,g=S.getItem,st=S.setItem;S.getItem=function(k){var v=g.call(this,k);return (v&&/^fc_result_/.test(k))?t2s(v):v;};S.setItem=function(k,v){return st.call(this,k,/^fc_result_/.test(k)?s2t(String(v)):v);};})();</script>
 </head>
@@ -172,6 +176,7 @@ main{padding:120px 0 90px;min-height:100vh}
   <div id="intro" class="intro">
     <div id="flowBadge" style="margin-bottom:22px"></div>
     <h1>语根测验</h1>
+    <div class="resume hidden" id="resumeBox"><p id="resumeText"></p><button class="btn solid" id="resumeBtn" type="button"></button></div>
     <p>这份测验会透过 27 题，找出你在感知、决策、互动与创造上最自然的运作模式——你的主语根。</p>
     <p>做完之后，再从 12 句话里凭直觉选一句最像你的。同一个主语根的人，想用力的方向也不一样。</p>
 <section class="howto" aria-labelledby="howtoT">
@@ -192,10 +197,10 @@ main{padding:120px 0 90px;min-height:100vh}
         <div class="box">
       <ul>
         <li>每题都有「这几个都不像我」，真的不像就选它，不用勉强。</li>
-        <li>结果会匿名计入<a href="grid.html">频率网格</a>的统计，只算人数，不含任何个人资料。</li>
+        <li>我们会把答案和结果存下来，用来做统计、改进测验。如果你没留 email，我们就不知道是谁填的。<a href="grid.html">频率网格</a>只会公开人数。详细请看<a href="privacy.html">隐私权政策</a>。</li>
       </ul>
     </div>
-    <div class="center"><button class="btn solid" onclick="startQuiz()">开始作答</button></div>
+    <div class="center"><button class="btn solid" id="startBtn" onclick="startQuiz()">开始作答</button></div>
     <p class="note center">本测验为教育与自我认知工具，不具医疗或心理诊断性质。12 语根是我们整理中的工作模型，仍在持续验证。</p>
   </div>
 
@@ -223,6 +228,31 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="mt" id="mtext"></div>
       <div class="mc" id="mcode"></div>
     </div>
+    <!-- pay-preview -->
+    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
+      <div class="pp-kicker">完整报告</div>
+      <h2 id="ppTitle">《记得自己》语根完整报告</h2>
+      <p>上面是你的免费结果。报告会接着聊 <b id="ppRoot">你的主语根</b> 在团队里最先注意到什么，同一句话还能怎么说，什么会让你有动力。最后有件小事，这星期就能试试看。</p>
+      <div class="pp-sample">
+        <div class="pp-sample-h">先看一段你的第一章</div>
+        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+      </div>
+      <p class="pp-miss" data-pp-miss="both" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>和<a href="test-archetype.html">内在原型</a>的结果。这两关都免费，做完大约要 8 分钟，建议先做完再买。</p>
+      <p class="pp-miss" data-pp-miss="drive" hidden>报告第三章会用到<a href="test-drive.html">内在动力</a>的结果。这一关免费，约 5 分钟，建议先做完再买。</p>
+      <p class="pp-miss" data-pp-miss="arch" hidden>报告第三章会用到<a href="test-archetype.html">内在原型</a>的结果。这一关免费，约 3 分钟，建议先做完再买。</p>
+      <div class="pp-buy-row">
+        <a class="btn solid pp-buy" id="ppBuy" href="../checkout.html"><span class="l1">读完整报告</span><span class="l2">NT$399・一次付清</span></a>
+        <p class="pp-small">报告会用到你刚刚的结果，请用现在这个浏览器付款。<br>付款后马上就能看，连结也会寄到你的信箱。<br><a href="refund.html">退款说明</a>・<a href="full-report.html">报告介绍</a></p>
+      </div>
+      <div class="pp-toc-h">一共四章，中文版大约 800 到 1,000 字</div>
+      <ol class="pp-toc">
+        <li><i>01</i><span>我在团队里先看见什么</span></li>
+        <li><i>02</i><span>换一句话，让伙伴接得住</span></li>
+        <li><i>03</i><span>我为什么想这样做</span></li>
+        <li><i>04</i><span>读完后，我想试的一件小事</span></li>
+      </ol>
+    </section>
+    <!-- /pay-preview -->
     <p class="gridline" id="gridline">你已经在频率网格里点亮了一格。<a href="grid.html">看看现在亮了多少 →</a></p>
     <div id="chain"></div>
     <div id="gateBox"></div>
@@ -230,30 +260,9 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="bars" id="bars"></div>
       <div class="second" id="rsecond"></div>
     </div>
-    <!-- pay-preview -->
-    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
-      <div class="pp-kicker">完整报告</div>
-      <h2 id="ppTitle">《记得自己》语根完整报告</h2>
-      <p>上面是你的免费测验结果。完整报告有四章，中文版大约 800 到 1,000 字，写你在团队里最先注意到什么、同一句话还能怎么说、什么让你有动力，最后给你一件这星期就能试的小事。</p>
-      <ol class="pp-toc">
-        <li><i>01</i><span>我在团队里先看见什么</span></li>
-        <li><i>02</i><span>换一句话，让伙伴接得住</span></li>
-        <li><i>03</i><span>我为什么想这样做</span></li>
-        <li><i>04</i><span>读完后，我想试的一件小事</span></li>
-      </ol>
-      <div class="pp-sample">
-        <div class="pp-sample-h">先看一段你的第一章</div>
-        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
-      </div>
-      <div class="pp-buy-row">
-        <a class="btn solid pp-buy" href="../checkout.html"><span class="l1">读完整报告</span><span class="l2">NT$399・一次付清</span></a>
-        <p class="pp-small">付款后立即开通，在网站上阅读；连结同时寄到你的信箱。<br><a href="refund.html">退款说明</a>・<a href="full-report.html">报告介绍</a></p>
-      </div>
-    </section>
-    <!-- /pay-preview -->
     <div id="cardBox" style="margin:30px 0 8px"></div>
     <div class="cta-row">
-      <button class="btn solid" onclick="makeMyCard()">产生我的角色卡</button>
+      <button class="btn" onclick="makeMyCard()">产生我的角色卡</button>
       <button class="btn" onclick="shareResult()">一键分享我的结果</button>
       <a class="btn" href="https://lin.ee/pKlS7Yv" id="lineBtn" target="_blank" rel="noopener">加入官方 LINE 深入了解</a>
       <button class="btn ghost" onclick="restart()">重新测验</button>
@@ -262,6 +271,7 @@ main{padding:120px 0 90px;min-height:100vh}
     <p class="note" id="shareHint"></p>
     <p class="note">想更完整理解你的语根组合与应用方式？加入官方 LINE 跟我们聊聊。</p>
     <p class="note">做完三个测验了吗？<a href="report.html">产生你的个人原型报告书 →</a></p>
+    <a class="pp-bar" id="ppBar" href="../checkout.html" hidden><span>读完整报告</span><b>NT$399</b></a>
   </div>
 
   <!-- shared landing：别人点分享连结进来看到的 -->
@@ -315,7 +325,77 @@ let order = [], answers = [], trail = [];
 let scores = null, mainRoot = null, secRoot = null, phraseCode = null;
 let myTopRoot = null;
 
+/* 做到一半的答案只存在这个浏览器，30 天内回来可以接着做 */
+const DRAFT = 'fc_quiz_root', DRAFT_MS = 30*864e5;
+function saveDraft(){
+  const n = answers.findIndex(x=>x===undefined), done = n<0 ? N : n;
+  if(!done) return;
+  try{ localStorage.setItem(DRAFT, JSON.stringify({v:TEST_VERSION, order, a:answers.slice(0,done), ts:Date.now()})); }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+function readDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+    if(!d || d.v!==TEST_VERSION || !(Date.now()-d.ts < DRAFT_MS)) return null;
+    if(!Array.isArray(d.order) || d.order.length!==N || !Array.isArray(d.a) || !d.a.length || d.a.length>N) return null;
+    if(!d.order.every((o,i)=>Array.isArray(o) && o.length===BANK[i].o.length && o.slice().sort().every((x,k)=>x===k))) return null;
+    if(!d.a.every((r,i)=>r===null || BANK[i].o.some(x=>x[0]===r))) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function resumeQuiz(){
+  const d = readDraft(); if(!d) return startQuiz();
+  order = d.order;
+  answers = d.a.concat(new Array(N-d.a.length).fill(undefined));
+  trail = [];
+  for(let i=0;i<d.a.length;i++) trail.push({t:'q', i});
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  ev('quiz_resume');
+  if(d.a.length < N) go({t:'q', i:d.a.length});
+  else afterQuiz();
+}
+/* 上次做完的结果：直接打开，不重复计入统计 */
+function readLast(){
+  try{
+    const r = JSON.parse(localStorage.getItem('fc_result_root') || 'null');
+    return r && ROOTS[r.top] && ROOTS[r.sec] && r.scores ? r : null;
+  }catch(e){ return null; }
+}
+function showLast(){
+  const r = readLast(); if(!r) return;
+  mainRoot = r.top; secRoot = r.sec; phraseCode = r.phrase || null;
+  scores = {}; ROOT_KEYS.forEach(k=>scores[k] = Number(r.scores[k]) || 0);
+  document.getElementById('intro').classList.add('hidden');
+  render();
+  if(window.FC && FC.resultGate) FC.resultGate('rootcode');
+  window.scrollTo({top:0});
+}
+function showResume(){
+  const box = document.getElementById('resumeBox'), t = document.getElementById('resumeText'), b = document.getElementById('resumeBtn'), s = document.getElementById('startBtn');
+  const d = readDraft(), r = readLast();
+  s.classList.toggle('solid', !d);
+  if(d){
+    const q = Math.min(d.a.length+1, N);
+    t.textContent = `你上次做到第 ${d.a.length} 题，答案还留着。`;
+    b.textContent = d.a.length < N ? `从第 ${q} 题继续` : '接着选完最后一步';
+    b.onclick = resumeQuiz;
+    s.textContent = '从头开始';
+  }else if(r){
+    t.textContent = `你上次的主语根是 ${r.top}・${ROOTS[r.top].name}。`;
+    b.textContent = '看上次的结果';
+    b.onclick = showLast;
+    s.textContent = '再做一次';
+  }else{
+    s.textContent = '开始作答';
+  }
+  box.classList.toggle('hidden', !d && !r);
+}
+function ev(name){ if(window.FC && FC.ev) FC.ev(name, 'rootcode'); }
+
 function startQuiz(){
+  clearDraft();
+  ev('quiz_start');
   order = BANK.map(q=>shuffle(q.o.map((_,i)=>i)));
   answers = new Array(N).fill(undefined);
   trail = [];
@@ -383,6 +463,7 @@ function renderStep(){
 
 function answer(i, root){
   answers[i] = root;
+  saveDraft();
   if(i < N-1) go({t:'q', i:i+1});
   else afterQuiz();
 }
@@ -414,10 +495,18 @@ function pickPhrase(code){
 }
 
 function finish(){
+  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:mainRoot, sec:secRoot, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
+  clearDraft();
+  render();
+  /* 深度层（分数分布＋副语根）需 email 解锁；匿名数据先入库 */
+  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:mainRoot, second:secRoot, version:TEST_VERSION, phrase:phraseCode});
+  window.scrollTo({top:0});
+}
+
+function render(){
   const topRoot = mainRoot, sec = secRoot;
   myTopRoot = topRoot;
   const phrase = phraseCode ? PHRASES[topRoot].find(p=>p[0]===phraseCode) : null;
-  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:topRoot, sec, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
   document.getElementById('quiz').classList.add('hidden');
   const R = ROOTS[topRoot];
   document.getElementById('rcode').textContent = topRoot;
@@ -456,10 +545,26 @@ function finish(){
   if(window.fcReportPreview) fcReportPreview(topRoot);
   const rl = document.getElementById('rootLink');
   if(rl && ROOT_SLUG[topRoot]) rl.innerHTML = `<a href="roots/${ROOT_SLUG[topRoot]}.html">深入认识 ${esc(topRoot)}・${R.name}：特质、稳定与失衡时的表现、主题曲与故事 →</a>`;
-  /* 深度层（分数分布＋副语根）需 email 解锁；匿名数据先入库 */
-  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:topRoot, second:sec, version:TEST_VERSION, phrase:phraseCode});
-  window.scrollTo({top:0});
 }
+
+/* 购买区以外的地方，手机底部留一个购买按钮；看得到购买按钮时就收起来 */
+(function(){
+  const bar = document.getElementById('ppBar'), buy = document.getElementById('ppBuy'), pp = document.getElementById('paidPreview'), res = document.getElementById('result');
+  let owned = false, seen = false;
+  try{ owned = !!localStorage.getItem('fc_report_access'); }catch(e){}
+  function upd(){
+    const on = !res.classList.contains('hidden') && !pp.classList.contains('hidden');
+    const r = buy.getBoundingClientRect(), inView = on && r.top < innerHeight && r.bottom > 0;
+    const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox';
+    bar.hidden = !on || inView || owned || typing;
+    if(inView && !seen){ seen = true; ev('offer_view'); }
+  }
+  ['scroll','resize','focusin','focusout'].forEach(n=>addEventListener(n, ()=>setTimeout(upd,0), {passive:true}));
+  new MutationObserver(upd).observe(res, {attributes:true, attributeFilter:['class']});
+  new MutationObserver(upd).observe(pp, {attributes:true, attributeFilter:['class']});
+  buy.addEventListener('click', ()=>ev('offer_click'));
+  bar.addEventListener('click', ()=>ev('offer_click'));
+})();
 
 function renderChain(){ if(window.FCFlow) FCFlow.renderNext('chain','fc_result_root'); }
 function restart(){
@@ -468,6 +573,8 @@ function restart(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
   document.getElementById('cardBox').innerHTML = '';
+  document.getElementById('deep').classList.add('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -501,6 +608,7 @@ function shareResult(){
 function fromShared(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -521,10 +629,10 @@ function fromShared(){
   }
 })();
 </script>
-<script src="report-samples.js?v=20270101a"></script>
-<script src="flow.js?v=20261216s"></script>
-<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root');</script>
-<script src="fc.js?v=20261022a"></script><script>if(window.FC&&window.FC_T2S){var _rpc=FC.rpc;FC.rpc=function(n,a){return _rpc(n,a).then(function(d){return FC_T2S(d);});};}</script>
+<script src="report-samples.js?v=20270102a"></script>
+<script src="flow.js?v=20270102a"></script>
+<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root'); showResume();</script>
+<script src="fc.js?v=20270102a"></script><script>if(window.FC&&window.FC_T2S){var _rpc=FC.rpc;FC.rpc=function(n,a){return _rpc(n,a).then(function(d){return FC_T2S(d);});};}</script>
 <script src="card.js"></script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">频率文明®、语根® 为注册商标，由频率文明有限公司营运。</p>
 </body>

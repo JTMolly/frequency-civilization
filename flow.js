@@ -25,8 +25,8 @@
     const nx = nextStage(), b = base();
     let html = `<div class="flow-box"><div class="flow-kicker">完整測驗・${n} / 3 關完成</div>${dots(d)}`;
     if(nx === null){
-      html += `<p class="flow-lead">三關都完成了。你的完整報告已經可以看，你在 6,336 種組合裡的那一格也亮起來了。</p>
-        <div class="flow-btns"><a class="btn solid" href="${b}report.html">看我的完整報告</a><a class="btn" href="${b}grid.html">看頻率網格</a></div>`;
+      html += `<p class="flow-lead">三關都做完了。現在就能免費看你的個人原型報告書。6,336 種組合裡，屬於你的那一格也亮起來了。</p>
+        <div class="flow-btns"><a class="btn solid" href="${b}report.html">看我的個人原型報告書</a><a class="btn" href="${b}grid.html">看頻率網格</a></div>`;
     } else {
       const s = STAGES[nx];
       html += `<p class="flow-lead">${cur>=0 ? '第 '+(cur+1)+' 關完成。' : ''}下一關：<b>${s.name}</b>——${s.ask}（${s.meta}）</p>
@@ -61,7 +61,7 @@
     const d = doneList(), n = d.filter(Boolean).length, nx = nextStage(), b = base();
     let btn;
     if(n === 0) btn = `<a class="btn solid" href="${b}${STAGES[0].url}">開始完整測驗</a>`;
-    else if(nx === null) btn = `<a class="btn solid" href="${b}report.html">看我的完整報告</a>`;
+    else if(nx === null) btn = `<a class="btn solid" href="${b}report.html">看我的個人原型報告書</a>`;
     else btn = `<a class="btn solid" href="${b}${STAGES[nx].url}">接著做第 ${nx+1} 關：${STAGES[nx].name}</a>`;
     el.innerHTML = `<div class="flow-entry">${n>0 ? dots(d) : ''}${btn}
       <p class="flow-note">${n===0 ? '3 關、約 13 分鐘。每做完一關就先看到那一關的結果，中途離開也可以回來接著做。' : `已完成 ${n} / 3 關。`}</p></div>`;

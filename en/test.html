@@ -120,12 +120,16 @@ main{padding:120px 0 90px;min-height:100vh}
   .btn{padding:13px 28px}
   .mission{padding:22px 20px}
 }
+#chain .btn.solid,#gateBox .btn.solid{background:none;color:var(--gold-soft);font-weight:400}
+#chain .btn.solid:hover,#gateBox .btn.solid:hover{background:rgba(201,168,106,.16)}
+.resume{max-width:520px;margin:6px auto 30px;padding:20px 20px 24px;border:1px solid rgba(201,168,106,.45);border-radius:10px;text-align:center}
+.resume p{margin:0 0 14px}
 .rlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 <link href="../flow.css?v=20261010f" rel="stylesheet"/>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JELLSF706B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JELLSF706B');</script>
-<link href="../pay.css?v=20270101a" rel="stylesheet"/>
+<link href="../pay.css?v=20270102a" rel="stylesheet"/>
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><style>html[lang=en] body{letter-spacing:.01em}html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .qtext,html[lang=en] .lead{letter-spacing:.01em}html[lang=en] .btn{letter-spacing:.06em}html[lang=en] .nav-links,html[lang=en] .logo{letter-spacing:.05em}</style><!-- /i18n-head -->
 </head>
 <body>
@@ -139,6 +143,7 @@ main{padding:120px 0 90px;min-height:100vh}
 <div class="intro" id="intro">
 <div id="flowBadge" style="margin-bottom:22px"></div>
 <h1>Root Code Test</h1>
+<div class="resume hidden" id="resumeBox"><p id="resumeText"></p><button class="btn solid" id="resumeBtn" type="button"></button></div>
 <p>Through 27 questions, this test finds the way you most naturally operate when you perceive, decide, relate and create: your Primary Root.</p>
 <p>Afterwards, you pick, by gut feeling, the one of 12 lines that sounds most like you. People with the same Primary Root still put their energy in different directions.</p>
 <section aria-labelledby="howtoT" class="howto">
@@ -159,10 +164,10 @@ main{padding:120px 0 90px;min-height:100vh}
 <div class="box">
 <ul>
 <li>Every question has a "none of these sound like me" option. If none fit, choose it; don't force it.</li>
-<li>Results are counted anonymously in the <a href="grid.html">Frequency Grid</a>. Only the number of people is counted, never any personal data.</li>
+<li>We save your answers and results for statistics and to improve the test. If you have not left an email, we cannot tell who filled it in. The <a href="grid.html">Frequency Grid</a> only shows how many people there are. Details are in the <a href="privacy.html">Privacy Policy</a>.</li>
 </ul>
 </div>
-<div class="center"><button class="btn solid" onclick="startQuiz()">Begin</button></div>
+<div class="center"><button class="btn solid" id="startBtn" onclick="startQuiz()">Begin</button></div>
 <p class="note center">This test is an educational and self-knowledge tool, not a medical or psychological diagnosis. The 12 Root Codes are a working model that is still being validated. This English version is translated from the Chinese test.</p>
 </div>
 <!-- quiz -->
@@ -188,6 +193,31 @@ main{padding:120px 0 90px;min-height:100vh}
 <div class="mt" id="mtext"></div>
 <div class="mc" id="mcode"></div>
 </div>
+<!-- pay-preview -->
+<section aria-labelledby="ppTitle" class="pp note-screen hidden" id="paidPreview">
+<div class="pp-kicker">Full Report</div>
+<h2 id="ppTitle">Remember Yourself: Full Root Report</h2>
+<p>That was your free result. The report picks up from here with <b id="ppRoot">your Primary Root</b> in a team: what you notice first, how you might say the same thing differently, and what motivates you. It ends with one small thing you can try this week.</p>
+<div class="pp-sample">
+<div class="pp-sample-h">A preview of your first chapter</div>
+<blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+</div>
+<p class="pp-miss" data-pp-miss="both" hidden="">Chapter three of the report uses your <a href="test-drive.html">Inner Drive</a> and <a href="test-archetype.html">Inner Archetype</a> results. Both tests are free and take about 8 minutes together. We suggest finishing them before you buy.</p>
+<p class="pp-miss" data-pp-miss="drive" hidden="">Chapter three of the report uses your <a href="test-drive.html">Inner Drive</a> result. This test is free and takes about 5 minutes. We suggest finishing it before you buy.</p>
+<p class="pp-miss" data-pp-miss="arch" hidden="">Chapter three of the report uses your <a href="test-archetype.html">Inner Archetype</a> result. This test is free and takes about 3 minutes. We suggest finishing it before you buy.</p>
+<div class="pp-buy-row">
+<a class="btn solid pp-buy" href="checkout.html" id="ppBuy"><span class="l1">Read the full report</span><span class="l2">NT$399 · one-time payment</span></a>
+<p class="pp-small">The report uses the result you just got, so please pay in this same browser.<br/>You can read it right after payment, and we also email you the link.<br/><a href="refund.html">Refunds</a> · <a href="full-report.html">About the report</a></p>
+</div>
+<div class="pp-toc-h">Four chapters, about 450 to 650 words in English</div>
+<ol class="pp-toc">
+<li><i>01</i><span>What I Notice First in a Team</span></li>
+<li><i>02</i><span>A Different Way to Say It</span></li>
+<li><i>03</i><span>What Moves Me to Act</span></li>
+<li><i>04</i><span>One Small Thing I’d Like to Try</span></li>
+</ol>
+</section>
+<!-- /pay-preview -->
 <p class="gridline" id="gridline">You've lit up one cell in the Frequency Grid. <a href="grid.html">See how much is lit now →</a></p>
 <div id="chain"></div>
 <div id="gateBox"></div>
@@ -195,30 +225,9 @@ main{padding:120px 0 90px;min-height:100vh}
 <div class="bars" id="bars"></div>
 <div class="second" id="rsecond"></div>
 </div>
-<!-- pay-preview -->
-<section aria-labelledby="ppTitle" class="pp note-screen hidden" id="paidPreview">
-<div class="pp-kicker">Full Report</div>
-<h2 id="ppTitle">Remember Yourself: Full Root Report</h2>
-<p>Your free test result is shown above. The full report has four chapters, about 450 to 650 words in English. It looks at what you notice first when you work in a team, how you might say the same thing differently, and what motivates you. It ends with one small thing you can try this week.</p>
-<ol class="pp-toc">
-<li><i>01</i><span>What I Notice First in a Team</span></li>
-<li><i>02</i><span>A Different Way to Say It</span></li>
-<li><i>03</i><span>What Moves Me to Act</span></li>
-<li><i>04</i><span>One Small Thing I’d Like to Try</span></li>
-</ol>
-<div class="pp-sample">
-<div class="pp-sample-h">A preview of your first chapter</div>
-<blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
-</div>
-<div class="pp-buy-row">
-<a class="btn solid pp-buy" href="checkout.html"><span class="l1">Read the full report</span><span class="l2">NT$399 · one-time payment</span></a>
-<p class="pp-small">Unlocks right after payment and is read on this website. A link is also sent to your email.<br/><a href="refund.html">Refunds</a> · <a href="full-report.html">About the report</a></p>
-</div>
-</section>
-<!-- /pay-preview -->
 <div id="cardBox" style="margin:30px 0 8px"></div>
 <div class="cta-row">
-<button class="btn solid" onclick="makeMyCard()">Make my role card</button>
+<button class="btn" onclick="makeMyCard()">Make my role card</button>
 <button class="btn" onclick="shareResult()">Share my result</button>
 <a class="btn" href="https://lin.ee/pKlS7Yv" id="lineBtn" rel="noopener" target="_blank">Talk with us on LINE</a>
 <button class="btn ghost" onclick="restart()">Retake the test</button>
@@ -227,6 +236,7 @@ main{padding:120px 0 90px;min-height:100vh}
 <p class="note" id="shareHint"></p>
 <p class="note">Want to understand your combination and how to use it? Join our official LINE and talk with us.</p>
 <p class="note">Finished all three tests? <a href="report.html">Generate your personal profile report →</a></p>
+<a class="pp-bar" hidden="" href="checkout.html" id="ppBar"><span>Read the full report</span><b>NT$399</b></a>
 </div>
 <!-- shared landing：別人點分享連結進來看到的 -->
 <div class="result center hidden" id="shared">
@@ -277,7 +287,77 @@ let order = [], answers = [], trail = [];
 let scores = null, mainRoot = null, secRoot = null, phraseCode = null;
 let myTopRoot = null;
 
+/* unfinished answers stay in this browser for 30 days */
+const DRAFT = 'fc_quiz_root', DRAFT_MS = 30*864e5;
+function saveDraft(){
+  const n = answers.findIndex(x=>x===undefined), done = n<0 ? N : n;
+  if(!done) return;
+  try{ localStorage.setItem(DRAFT, JSON.stringify({v:TEST_VERSION, order, a:answers.slice(0,done), ts:Date.now()})); }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+function readDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+    if(!d || d.v!==TEST_VERSION || !(Date.now()-d.ts < DRAFT_MS)) return null;
+    if(!Array.isArray(d.order) || d.order.length!==N || !Array.isArray(d.a) || !d.a.length || d.a.length>N) return null;
+    if(!d.order.every((o,i)=>Array.isArray(o) && o.length===BANK[i].o.length && o.slice().sort().every((x,k)=>x===k))) return null;
+    if(!d.a.every((r,i)=>r===null || BANK[i].o.some(x=>x[0]===r))) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function resumeQuiz(){
+  const d = readDraft(); if(!d) return startQuiz();
+  order = d.order;
+  answers = d.a.concat(new Array(N-d.a.length).fill(undefined));
+  trail = [];
+  for(let i=0;i<d.a.length;i++) trail.push({t:'q', i});
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  ev('quiz_resume');
+  if(d.a.length < N) go({t:'q', i:d.a.length});
+  else afterQuiz();
+}
+/* reopen the last result without counting it again */
+function readLast(){
+  try{
+    const r = JSON.parse(localStorage.getItem('fc_result_root') || 'null');
+    return r && ROOTS[r.top] && ROOTS[r.sec] && r.scores ? r : null;
+  }catch(e){ return null; }
+}
+function showLast(){
+  const r = readLast(); if(!r) return;
+  mainRoot = r.top; secRoot = r.sec; phraseCode = r.phrase || null;
+  scores = {}; ROOT_KEYS.forEach(k=>scores[k] = Number(r.scores[k]) || 0);
+  document.getElementById('intro').classList.add('hidden');
+  render();
+  if(window.FC && FC.resultGate) FC.resultGate('rootcode');
+  window.scrollTo({top:0});
+}
+function showResume(){
+  const box = document.getElementById('resumeBox'), t = document.getElementById('resumeText'), b = document.getElementById('resumeBtn'), s = document.getElementById('startBtn');
+  const d = readDraft(), r = readLast();
+  s.classList.toggle('solid', !d);
+  if(d){
+    const q = Math.min(d.a.length+1, N);
+    t.textContent = `You answered ${d.a.length} questions last time. Your answers are still here.`;
+    b.textContent = d.a.length < N ? `Continue from question ${q}` : 'Finish the last step';
+    b.onclick = resumeQuiz;
+    s.textContent = 'Start over';
+  }else if(r){
+    t.textContent = `Last time your Primary Root was ${r.top} · ${ROOTS[r.top].name}.`;
+    b.textContent = 'See my last result';
+    b.onclick = showLast;
+    s.textContent = 'Take it again';
+  }else{
+    s.textContent = 'Begin';
+  }
+  box.classList.toggle('hidden', !d && !r);
+}
+function ev(name){ if(window.FC && FC.ev) FC.ev(name, 'rootcode'); }
+
 function startQuiz(){
+  clearDraft();
+  ev('quiz_start');
   order = BANK.map(q=>shuffle(q.o.map((_,i)=>i)));
   answers = new Array(N).fill(undefined);
   trail = [];
@@ -345,6 +425,7 @@ function renderStep(){
 
 function answer(i, root){
   answers[i] = root;
+  saveDraft();
   if(i < N-1) go({t:'q', i:i+1});
   else afterQuiz();
 }
@@ -376,10 +457,18 @@ function pickPhrase(code){
 }
 
 function finish(){
+  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:mainRoot, sec:secRoot, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
+  clearDraft();
+  render();
+  /* the deeper layer needs an email to unlock; anonymous data is saved first */
+  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:mainRoot, second:secRoot, version:TEST_VERSION, phrase:phraseCode});
+  window.scrollTo({top:0});
+}
+
+function render(){
   const topRoot = mainRoot, sec = secRoot;
   myTopRoot = topRoot;
   const phrase = phraseCode ? PHRASES[topRoot].find(p=>p[0]===phraseCode) : null;
-  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:topRoot, sec, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
   document.getElementById('quiz').classList.add('hidden');
   const R = ROOTS[topRoot];
   document.getElementById('rcode').textContent = topRoot;
@@ -418,10 +507,26 @@ function finish(){
   if(window.fcReportPreview) fcReportPreview(topRoot);
   const rl = document.getElementById('rootLink');
   if(rl && ROOT_SLUG[topRoot]) rl.innerHTML = `<a href="../roots/${ROOT_SLUG[topRoot]}.html">Get to know ${esc(topRoot)} · ${R.name}: traits, steady and off-balance states, theme song and story →</a>`;
-  /* the deeper layer needs an email to unlock; anonymous data is saved first */
-  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:topRoot, second:sec, version:TEST_VERSION, phrase:phraseCode});
-  window.scrollTo({top:0});
 }
+
+/* phone: buy bar at the bottom, hidden while the buy button is on screen */
+(function(){
+  const bar = document.getElementById('ppBar'), buy = document.getElementById('ppBuy'), pp = document.getElementById('paidPreview'), res = document.getElementById('result');
+  let owned = false, seen = false;
+  try{ owned = !!localStorage.getItem('fc_report_access'); }catch(e){}
+  function upd(){
+    const on = !res.classList.contains('hidden') && !pp.classList.contains('hidden');
+    const r = buy.getBoundingClientRect(), inView = on && r.top < innerHeight && r.bottom > 0;
+    const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox';
+    bar.hidden = !on || inView || owned || typing;
+    if(inView && !seen){ seen = true; ev('offer_view'); }
+  }
+  ['scroll','resize','focusin','focusout'].forEach(n=>addEventListener(n, ()=>setTimeout(upd,0), {passive:true}));
+  new MutationObserver(upd).observe(res, {attributes:true, attributeFilter:['class']});
+  new MutationObserver(upd).observe(pp, {attributes:true, attributeFilter:['class']});
+  buy.addEventListener('click', ()=>ev('offer_click'));
+  bar.addEventListener('click', ()=>ev('offer_click'));
+})();
 
 function renderChain(){ if(window.FCFlow) FCFlow.renderNext('chain','fc_result_root'); }
 function restart(){
@@ -430,6 +535,8 @@ function restart(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
   document.getElementById('cardBox').innerHTML = '';
+  document.getElementById('deep').classList.add('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -463,6 +570,7 @@ function shareResult(){
 function fromShared(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -483,10 +591,10 @@ function fromShared(){
   }
 })();
 </script>
-<script src="../report-samples.js?v=20270101a"></script>
-<script src="flow.js?v=20261216s"></script>
-<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root');</script>
-<script src="fc.js?v=20261022a"></script>
+<script src="../report-samples.js?v=20270102a"></script>
+<script src="flow.js?v=20270102a"></script>
+<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root'); showResume();</script>
+<script src="fc.js?v=20270102a"></script>
 <script src="card.js"></script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">頻率文明 Frequency Civilization® and 語根® are registered trademarks, operated by 頻率文明有限公司.</p>
 </body>

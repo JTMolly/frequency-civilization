@@ -119,6 +119,10 @@ main{padding:120px 0 90px;min-height:100vh}
   .btn{padding:13px 28px}
   .mission{padding:22px 20px}
 }
+#chain .btn.solid,#gateBox .btn.solid{background:none;color:var(--gold-soft);font-weight:400}
+#chain .btn.solid:hover,#gateBox .btn.solid:hover{background:rgba(201,168,106,.16)}
+.resume{max-width:520px;margin:6px auto 30px;padding:20px 20px 24px;border:1px solid rgba(201,168,106,.45);border-radius:10px;text-align:center}
+.resume p{margin:0 0 14px}
 .rlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 <link rel="stylesheet" href="flow.css?v=20261010f">
@@ -139,7 +143,7 @@ main{padding:120px 0 90px;min-height:100vh}
 
 
 
-<link rel="stylesheet" href="pay.css?v=20270101a">
+<link rel="stylesheet" href="pay.css?v=20270102a">
 <!-- i18n-head --><link rel="alternate" hreflang="zh-Hant" href="https://frequency-civilization.com/test.html"><link rel="alternate" hreflang="zh-Hans" href="https://frequency-civilization.com/zh-hans/test.html"><link rel="alternate" hreflang="en" href="https://frequency-civilization.com/en/test.html"><link rel="alternate" hreflang="x-default" href="https://frequency-civilization.com/test.html"><style>.lang-switch{display:flex;gap:2px;align-items:center;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}.lang-switch a{padding:3px 7px;border-radius:99px;color:inherit;opacity:.6;text-decoration:none}.lang-switch a.on{opacity:1;border:1px solid currentColor}nav .nav-in{position:relative}.nav-in>.lang-switch{margin-left:auto}.nav-in>.lang-switch+.back{margin-left:18px}@media(max-width:960px){nav .lang-switch{position:absolute;right:12px;top:9px}nav .logo{max-width:calc(100% - 120px)}nav .nav-in:has(>.back) .lang-switch{position:static}nav .nav-in:has(>.back) .logo{max-width:none}}@media(max-width:600px){nav .nav-in:has(>.back) .back{font-size:0;margin-left:8px}nav .nav-in:has(>.back) .back::before{content:"←";font-size:20px}nav .nav-in:has(>.back) .logo{font-size:12px;letter-spacing:.08em}}</style><!-- /i18n-head -->
 </head>
 <body>
@@ -171,6 +175,7 @@ main{padding:120px 0 90px;min-height:100vh}
   <div id="intro" class="intro">
     <div id="flowBadge" style="margin-bottom:22px"></div>
     <h1>語根測驗</h1>
+    <div class="resume hidden" id="resumeBox"><p id="resumeText"></p><button class="btn solid" id="resumeBtn" type="button"></button></div>
     <p>這份測驗會透過 27 題，找出你在感知、決策、互動與創造上最自然的運作模式——你的主語根。</p>
     <p>做完之後，再從 12 句話裡憑直覺選一句最像你的。同一個主語根的人，想用力的方向也不一樣。</p>
 <section class="howto" aria-labelledby="howtoT">
@@ -191,10 +196,10 @@ main{padding:120px 0 90px;min-height:100vh}
         <div class="box">
       <ul>
         <li>每題都有「這幾個都不像我」，真的不像就選它，不用勉強。</li>
-        <li>結果會匿名計入<a href="grid.html">頻率網格</a>的統計，只算人數，不含任何個人資料。</li>
+        <li>我們會把答案和結果存下來，用來做統計、改進測驗。如果你沒留 email，我們就不知道是誰填的。<a href="grid.html">頻率網格</a>只會公開人數。詳細請看<a href="privacy.html">隱私權政策</a>。</li>
       </ul>
     </div>
-    <div class="center"><button class="btn solid" onclick="startQuiz()">開始作答</button></div>
+    <div class="center"><button class="btn solid" id="startBtn" onclick="startQuiz()">開始作答</button></div>
     <p class="note center">本測驗為教育與自我認知工具，不具醫療或心理診斷性質。12 語根是我們整理中的工作模型，仍在持續驗證。</p>
   </div>
 
@@ -222,6 +227,31 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="mt" id="mtext"></div>
       <div class="mc" id="mcode"></div>
     </div>
+    <!-- pay-preview -->
+    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
+      <div class="pp-kicker">完整報告</div>
+      <h2 id="ppTitle">《記得自己》語根完整報告</h2>
+      <p>上面是你的免費結果。報告會接著聊 <b id="ppRoot">你的主語根</b> 在團隊裡最先注意到什麼，同一句話還能怎麼說，什麼會讓你有動力。最後有件小事，這星期就能試試看。</p>
+      <div class="pp-sample">
+        <div class="pp-sample-h">先看一段你的第一章</div>
+        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
+      </div>
+      <p class="pp-miss" data-pp-miss="both" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>和<a href="test-archetype.html">內在原型</a>的結果。這兩關都免費，做完大約要 8 分鐘，建議先做完再買。</p>
+      <p class="pp-miss" data-pp-miss="drive" hidden>報告第三章會用到<a href="test-drive.html">內在動力</a>的結果。這一關免費，約 5 分鐘，建議先做完再買。</p>
+      <p class="pp-miss" data-pp-miss="arch" hidden>報告第三章會用到<a href="test-archetype.html">內在原型</a>的結果。這一關免費，約 3 分鐘，建議先做完再買。</p>
+      <div class="pp-buy-row">
+        <a class="btn solid pp-buy" id="ppBuy" href="checkout.html"><span class="l1">讀完整報告</span><span class="l2">NT$399・一次付清</span></a>
+        <p class="pp-small">報告會用到你剛剛的結果，請用現在這個瀏覽器付款。<br>付款後馬上就能看，連結也會寄到你的信箱。<br><a href="refund.html">退款說明</a>・<a href="full-report.html">報告介紹</a></p>
+      </div>
+      <div class="pp-toc-h">一共四章，中文版大約 800 到 1,000 字</div>
+      <ol class="pp-toc">
+        <li><i>01</i><span>我在團隊裡先看見什麼</span></li>
+        <li><i>02</i><span>換一句話，讓夥伴接得住</span></li>
+        <li><i>03</i><span>我為什麼想這樣做</span></li>
+        <li><i>04</i><span>讀完後，我想試的一件小事</span></li>
+      </ol>
+    </section>
+    <!-- /pay-preview -->
     <p class="gridline" id="gridline">你已經在頻率網格裡點亮了一格。<a href="grid.html">看看現在亮了多少 →</a></p>
     <div id="chain"></div>
     <div id="gateBox"></div>
@@ -229,30 +259,9 @@ main{padding:120px 0 90px;min-height:100vh}
       <div class="bars" id="bars"></div>
       <div class="second" id="rsecond"></div>
     </div>
-    <!-- pay-preview -->
-    <section class="pp note-screen hidden" id="paidPreview" aria-labelledby="ppTitle">
-      <div class="pp-kicker">完整報告</div>
-      <h2 id="ppTitle">《記得自己》語根完整報告</h2>
-      <p>上面是你的免費測驗結果。完整報告有四章，中文版大約 800 到 1,000 字，寫你在團隊裡最先注意到什麼、同一句話還能怎麼說、什麼讓你有動力，最後給你一件這星期就能試的小事。</p>
-      <ol class="pp-toc">
-        <li><i>01</i><span>我在團隊裡先看見什麼</span></li>
-        <li><i>02</i><span>換一句話，讓夥伴接得住</span></li>
-        <li><i>03</i><span>我為什麼想這樣做</span></li>
-        <li><i>04</i><span>讀完後，我想試的一件小事</span></li>
-      </ol>
-      <div class="pp-sample">
-        <div class="pp-sample-h">先看一段你的第一章</div>
-        <blockquote class="pp-sample-text"><p id="ppSample"></p></blockquote>
-      </div>
-      <div class="pp-buy-row">
-        <a class="btn solid pp-buy" href="checkout.html"><span class="l1">讀完整報告</span><span class="l2">NT$399・一次付清</span></a>
-        <p class="pp-small">付款後立即開通，在網站上閱讀；連結同時寄到你的信箱。<br><a href="refund.html">退款說明</a>・<a href="full-report.html">報告介紹</a></p>
-      </div>
-    </section>
-    <!-- /pay-preview -->
     <div id="cardBox" style="margin:30px 0 8px"></div>
     <div class="cta-row">
-      <button class="btn solid" onclick="makeMyCard()">產生我的角色卡</button>
+      <button class="btn" onclick="makeMyCard()">產生我的角色卡</button>
       <button class="btn" onclick="shareResult()">一鍵分享我的結果</button>
       <a class="btn" href="https://lin.ee/pKlS7Yv" id="lineBtn" target="_blank" rel="noopener">加入官方 LINE 深入了解</a>
       <button class="btn ghost" onclick="restart()">重新測驗</button>
@@ -261,6 +270,7 @@ main{padding:120px 0 90px;min-height:100vh}
     <p class="note" id="shareHint"></p>
     <p class="note">想更完整理解你的語根組合與應用方式？加入官方 LINE 跟我們聊聊。</p>
     <p class="note">做完三個測驗了嗎？<a href="report.html">產生你的個人原型報告書 →</a></p>
+    <a class="pp-bar" id="ppBar" href="checkout.html" hidden><span>讀完整報告</span><b>NT$399</b></a>
   </div>
 
   <!-- shared landing：別人點分享連結進來看到的 -->
@@ -314,7 +324,77 @@ let order = [], answers = [], trail = [];
 let scores = null, mainRoot = null, secRoot = null, phraseCode = null;
 let myTopRoot = null;
 
+/* 做到一半的答案只存在這個瀏覽器，30 天內回來可以接著做 */
+const DRAFT = 'fc_quiz_root', DRAFT_MS = 30*864e5;
+function saveDraft(){
+  const n = answers.findIndex(x=>x===undefined), done = n<0 ? N : n;
+  if(!done) return;
+  try{ localStorage.setItem(DRAFT, JSON.stringify({v:TEST_VERSION, order, a:answers.slice(0,done), ts:Date.now()})); }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+function readDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+    if(!d || d.v!==TEST_VERSION || !(Date.now()-d.ts < DRAFT_MS)) return null;
+    if(!Array.isArray(d.order) || d.order.length!==N || !Array.isArray(d.a) || !d.a.length || d.a.length>N) return null;
+    if(!d.order.every((o,i)=>Array.isArray(o) && o.length===BANK[i].o.length && o.slice().sort().every((x,k)=>x===k))) return null;
+    if(!d.a.every((r,i)=>r===null || BANK[i].o.some(x=>x[0]===r))) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function resumeQuiz(){
+  const d = readDraft(); if(!d) return startQuiz();
+  order = d.order;
+  answers = d.a.concat(new Array(N-d.a.length).fill(undefined));
+  trail = [];
+  for(let i=0;i<d.a.length;i++) trail.push({t:'q', i});
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  ev('quiz_resume');
+  if(d.a.length < N) go({t:'q', i:d.a.length});
+  else afterQuiz();
+}
+/* 上次做完的結果：直接打開，不重複計入統計 */
+function readLast(){
+  try{
+    const r = JSON.parse(localStorage.getItem('fc_result_root') || 'null');
+    return r && ROOTS[r.top] && ROOTS[r.sec] && r.scores ? r : null;
+  }catch(e){ return null; }
+}
+function showLast(){
+  const r = readLast(); if(!r) return;
+  mainRoot = r.top; secRoot = r.sec; phraseCode = r.phrase || null;
+  scores = {}; ROOT_KEYS.forEach(k=>scores[k] = Number(r.scores[k]) || 0);
+  document.getElementById('intro').classList.add('hidden');
+  render();
+  if(window.FC && FC.resultGate) FC.resultGate('rootcode');
+  window.scrollTo({top:0});
+}
+function showResume(){
+  const box = document.getElementById('resumeBox'), t = document.getElementById('resumeText'), b = document.getElementById('resumeBtn'), s = document.getElementById('startBtn');
+  const d = readDraft(), r = readLast();
+  s.classList.toggle('solid', !d);
+  if(d){
+    const q = Math.min(d.a.length+1, N);
+    t.textContent = `你上次做到第 ${d.a.length} 題，答案還留著。`;
+    b.textContent = d.a.length < N ? `從第 ${q} 題繼續` : '接著選完最後一步';
+    b.onclick = resumeQuiz;
+    s.textContent = '從頭開始';
+  }else if(r){
+    t.textContent = `你上次的主語根是 ${r.top}・${ROOTS[r.top].name}。`;
+    b.textContent = '看上次的結果';
+    b.onclick = showLast;
+    s.textContent = '再做一次';
+  }else{
+    s.textContent = '開始作答';
+  }
+  box.classList.toggle('hidden', !d && !r);
+}
+function ev(name){ if(window.FC && FC.ev) FC.ev(name, 'rootcode'); }
+
 function startQuiz(){
+  clearDraft();
+  ev('quiz_start');
   order = BANK.map(q=>shuffle(q.o.map((_,i)=>i)));
   answers = new Array(N).fill(undefined);
   trail = [];
@@ -382,6 +462,7 @@ function renderStep(){
 
 function answer(i, root){
   answers[i] = root;
+  saveDraft();
   if(i < N-1) go({t:'q', i:i+1});
   else afterQuiz();
 }
@@ -413,10 +494,18 @@ function pickPhrase(code){
 }
 
 function finish(){
+  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:mainRoot, sec:secRoot, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
+  clearDraft();
+  render();
+  /* 深度層（分數分佈＋副語根）需 email 解鎖；匿名數據先入庫 */
+  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:mainRoot, second:secRoot, version:TEST_VERSION, phrase:phraseCode});
+  window.scrollTo({top:0});
+}
+
+function render(){
   const topRoot = mainRoot, sec = secRoot;
   myTopRoot = topRoot;
   const phrase = phraseCode ? PHRASES[topRoot].find(p=>p[0]===phraseCode) : null;
-  try{ localStorage.setItem('fc_result_root', JSON.stringify({top:topRoot, sec, scores, phrase:phraseCode, v:TEST_VERSION, ts:Date.now()})); }catch(e){}
   document.getElementById('quiz').classList.add('hidden');
   const R = ROOTS[topRoot];
   document.getElementById('rcode').textContent = topRoot;
@@ -455,10 +544,26 @@ function finish(){
   if(window.fcReportPreview) fcReportPreview(topRoot);
   const rl = document.getElementById('rootLink');
   if(rl && ROOT_SLUG[topRoot]) rl.innerHTML = `<a href="roots/${ROOT_SLUG[topRoot]}.html">深入認識 ${esc(topRoot)}・${R.name}：特質、穩定與失衡時的表現、主題曲與故事 →</a>`;
-  /* 深度層（分數分佈＋副語根）需 email 解鎖；匿名數據先入庫 */
-  if(window.FC) FC.resultReady('rootcode', {answers, scores, top:topRoot, second:sec, version:TEST_VERSION, phrase:phraseCode});
-  window.scrollTo({top:0});
 }
+
+/* 購買區以外的地方，手機底部留一個購買按鈕；看得到購買按鈕時就收起來 */
+(function(){
+  const bar = document.getElementById('ppBar'), buy = document.getElementById('ppBuy'), pp = document.getElementById('paidPreview'), res = document.getElementById('result');
+  let owned = false, seen = false;
+  try{ owned = !!localStorage.getItem('fc_report_access'); }catch(e){}
+  function upd(){
+    const on = !res.classList.contains('hidden') && !pp.classList.contains('hidden');
+    const r = buy.getBoundingClientRect(), inView = on && r.top < innerHeight && r.bottom > 0;
+    const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox';
+    bar.hidden = !on || inView || owned || typing;
+    if(inView && !seen){ seen = true; ev('offer_view'); }
+  }
+  ['scroll','resize','focusin','focusout'].forEach(n=>addEventListener(n, ()=>setTimeout(upd,0), {passive:true}));
+  new MutationObserver(upd).observe(res, {attributes:true, attributeFilter:['class']});
+  new MutationObserver(upd).observe(pp, {attributes:true, attributeFilter:['class']});
+  buy.addEventListener('click', ()=>ev('offer_click'));
+  bar.addEventListener('click', ()=>ev('offer_click'));
+})();
 
 function renderChain(){ if(window.FCFlow) FCFlow.renderNext('chain','fc_result_root'); }
 function restart(){
@@ -467,6 +572,8 @@ function restart(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
   document.getElementById('cardBox').innerHTML = '';
+  document.getElementById('deep').classList.add('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -500,6 +607,7 @@ function shareResult(){
 function fromShared(){
   document.getElementById('shared').classList.add('hidden');
   document.getElementById('intro').classList.remove('hidden');
+  showResume();
   history.replaceState(null,'',location.pathname);
   window.scrollTo({top:0});
 }
@@ -520,10 +628,10 @@ function fromShared(){
   }
 })();
 </script>
-<script src="report-samples.js?v=20270101a"></script>
-<script src="flow.js?v=20261216s"></script>
-<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root');</script>
-<script src="fc.js?v=20261022a"></script>
+<script src="report-samples.js?v=20270102a"></script>
+<script src="flow.js?v=20270102a"></script>
+<script>if(window.FCFlow) FCFlow.introBadge('flowBadge','fc_result_root'); showResume();</script>
+<script src="fc.js?v=20270102a"></script>
 <script src="card.js"></script>
 <p class="tm-line" style="font-size:12px;color:#8a7560;opacity:.85;text-align:center;margin:36px 16px 28px;line-height:1.8">頻率文明®、語根® 為註冊商標，由頻率文明有限公司營運。</p>
 </body>

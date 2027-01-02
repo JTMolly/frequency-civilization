@@ -41,18 +41,22 @@
     }).then(function(r){ if(!r.ok) throw new Error('rpc ' + r.status); return r.json(); });
   }
 
-  /* 網址帶 ?from=代號 時記下是從哪一則內容來的（只有代號，不含個人資料），同一次瀏覽換頁也留著 */
+  /* (comment translated from Chinese source) */
   const FROM = (function(){
     try{
       const q = new URLSearchParams(location.search).get('from') || '';
-      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); return q; }
+      if(/^[a-z0-9_-]{1,24}$/i.test(q)){ sessionStorage.setItem('fc_from', q); localStorage.setItem('fc_from', q + '|' + Date.now()); return q; }
       const s = sessionStorage.getItem('fc_from');
       if(s) return s;
-      /* 從小遊戲頁另開分頁過來時，用一天內記下的代號 */
       const l = (localStorage.getItem('fc_from') || '').split('|');
-      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 864e5) ? l[0] : '';
+      return (/^[a-z0-9_-]{1,24}$/i.test(l[0]) && Date.now() - Number(l[1]) < 30*864e5) ? l[0] : '';
     }catch(e){ return ''; }
   })();
+
+  /* (comment translated from Chinese source) */
+  function ev(name, test){
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, { test: test, src: FROM || 'none' }); }catch(e){}
+  }
 
   /* (comment translated from Chinese source) */
   function trackResult(test, data){
@@ -92,19 +96,24 @@
   /* (comment translated from Chinese source) */
   function resultReady(test, data){
     trackResult(test, data);
+    ev('quiz_complete', test);
+    resultGate(test);
+  }
+  function resultGate(test){
     const gate = document.getElementById('gateBox');
     const deep = document.getElementById('deep');
     if(!gate || !deep) return;
     if(getEmail()){ deep.classList.remove('hidden'); gate.innerHTML=''; return; }
+    const second = {rootcode:'Secondary Root', archetype:'second archetype', drive:'second drive'}[test] || 'second result';
     gate.innerHTML =
       '<div class="gate">' +
-      '<h3>Unlock your full reading</h3>' +
-      '<p>Your basic result is free. Leave your email to unlock the full score breakdown and your ' + ({rootcode:'Secondary Root', archetype:'second archetype', drive:'second drive'}[test] || 'second result') + ' reading.</p>' +
+      '<h3>Want to see your ' + second + ' too?</h3>' +
+      '<p>Leave your email to see what your ' + second + ' means and every score, also free.</p>' +
       '<form onsubmit="return FC._unlock(this, \'' + test + '\')">' +
       '<input type="text" name="nickname" placeholder="Nickname (optional)">' +
       '<input type="email" name="email" placeholder="Your email" required>' +
       '<label class="consent"><input type="checkbox" required><span>I agree to receive my results and related content, and I have read the <a href="privacy.html" target="_blank">Privacy Policy</a> (unsubscribe any time).</span></label>' +
-      '<button class="btn solid" type="submit" style="letter-spacing:.08em">Unlock my full reading</button>' +
+      '<button class="btn solid" type="submit" style="letter-spacing:.08em">See it for free</button>' +
       '<div class="gate-msg"></div>' +
       '</form></div>';
   }
@@ -114,12 +123,12 @@
     const nickname = form.nickname ? form.nickname.value.trim() : '';
     const msg = form.querySelector('.gate-msg');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'That email doesn\'t look right. Could you check it?'; return false; }
-    msg.textContent = 'Unlocking…';
+    msg.textContent = 'Opening…';
     saveEmail(email, 'gate:' + test, nickname).finally(function(){
       const deep = document.getElementById('deep');
       const gate = document.getElementById('gateBox');
       if(deep) deep.classList.remove('hidden');
-      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">Unlocked. Thank you.</p>';
+      if(gate) gate.innerHTML = '<p class="note" style="opacity:.8">Here it is. Thank you.</p>';
       if(deep) deep.scrollIntoView({behavior:'smooth', block:'start'});
     });
     return false;
@@ -138,7 +147,7 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liveTotals); else liveTotals();
 
-  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, _unlock };
+  window.FC = { sid, insert, rpc, trackResult, saveEmail, getEmail, setEmail, resultReady, resultGate, ev, _unlock };
 })();
 
 /* (comment translated from Chinese source) */

@@ -346,5 +346,16 @@
  "\"我開心的時候，整個人都會跟著動。\"": "\"When I'm happy, I can't help moving around.\"",
  "\"跟著節奏走的時候，我最像我自己。\"": "\"I feel most like myself when I'm moving to a rhythm.\"",
  "\"我想把心裡的那首歌，跳給你看。\"": "\"I want to dance the song in my heart for you.\"",
- "\"累的時候，我會先好好吸一口氣，再跟上大家。\"": "\"When I'm tired, I take a deep breath first, then catch up with everyone.\""
+ "\"累的時候，我會先好好吸一口氣，再跟上大家。\"": "\"When I'm tired, I take a deep breath first, then catch up with everyone.\"",
+ "/* 做到一半的答案只存在這個瀏覽器，30 天內回來可以接著做 */": "/* unfinished answers stay in this browser for 30 days */",
+ "/* 上次做完的結果：直接打開，不重複計入統計 */": "/* reopen the last result without counting it again */",
+ "/* 購買區以外的地方，手機底部留一個購買按鈕；看得到購買按鈕時就收起來 */": "/* phone: buy bar at the bottom, hidden while the buy button is on screen */",
+ "`你上次做到第 ${d.a.length} 題，答案還留著。`": "`You answered ${d.a.length} questions last time. Your answers are still here.`",
+ "`從第 ${q} 題繼續`": "`Continue from question ${q}`",
+ "'接著選完最後一步'": "'Finish the last step'",
+ "'從頭開始'": "'Start over'",
+ "`你上次的主語根是 ${r.top}・${ROOTS[r.top].name}。`": "`Last time your Primary Root was ${r.top} · ${ROOTS[r.top].name}.`",
+ "'看上次的結果'": "'See my last result'",
+ "'再做一次'": "'Take it again'",
+ "'開始作答'": "'Begin'"
 }

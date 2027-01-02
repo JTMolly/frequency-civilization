@@ -25,8 +25,8 @@
     const nx = nextStage(), b = base();
     let html = `<div class="flow-box"><div class="flow-kicker">Full test · ${n} of 3 done</div>${dots(d)}`;
     if(nx === null){
-      html += `<p class="flow-lead">All three stages are done. Your full report is ready, and your cell among the 6,336 combinations is lit.</p>
-        <div class="flow-btns"><a class="btn solid" href="${b}report.html">See my full report</a><a class="btn" href="${b}grid.html">See the Frequency Grid</a></div>`;
+      html += `<p class="flow-lead">All three stages are done. You can read your personal profile report for free now, and your cell among the 6,336 combinations is lit.</p>
+        <div class="flow-btns"><a class="btn solid" href="${b}report.html">See my personal profile report</a><a class="btn" href="${b}grid.html">See the Frequency Grid</a></div>`;
     } else {
       const s = STAGES[nx];
       html += `<p class="flow-lead">${cur>=0 ? 'Stage '+(cur+1)+' done. ' : ''}Next: <b>${s.name}</b>: ${s.ask} (${s.meta})</p>
@@ -61,7 +61,7 @@
     const d = doneList(), n = d.filter(Boolean).length, nx = nextStage(), b = base();
     let btn;
     if(n === 0) btn = `<a class="btn solid" href="${b}${STAGES[0].url}">Start the full test</a>`;
-    else if(nx === null) btn = `<a class="btn solid" href="${b}report.html">See my full report</a>`;
+    else if(nx === null) btn = `<a class="btn solid" href="${b}report.html">See my personal profile report</a>`;
     else btn = `<a class="btn solid" href="${b}${STAGES[nx].url}">Continue with stage ${nx+1}: ${STAGES[nx].name}</a>`;
     el.innerHTML = `<div class="flow-entry">${n>0 ? dots(d) : ''}${btn}
       <p class="flow-note">${n===0 ? '3 stages, about 13 minutes. You see each result as you go, and you can leave and come back.' : `${n} of 3 stages done.`}</p></div>`;

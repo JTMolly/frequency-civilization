@@ -45,6 +45,15 @@ nav .nav-in.pay-nav .pay-lang{position:static;flex:0 0 auto}
 .pp-buy .l2{display:block;font-size:.8em;letter-spacing:.14em;opacity:.9;margin-top:2px}
 .pp-small{font-size:13px !important;color:var(--muted);text-align:center;margin:14px 0 0 !important;line-height:1.8 !important}
 .pp-small a{text-decoration:underline}
+.pp .pp-miss{font-size:14px;color:var(--muted);margin:0 0 16px}
+.pp-miss a{color:var(--gold-soft);text-decoration:underline}
+/* 手機底部的購買按鈕 */
+.pp-bar{display:none}
+@media(max-width:720px){
+  .pp-bar:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#c9a86a;color:#12131a;font-size:16px;letter-spacing:.1em;text-decoration:none;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+  .pp-bar b{font-weight:500}
+  body:has(.pp-bar:not([hidden])){padding-bottom:70px}
+}
 
 /* ---------- 結帳頁、狀態頁 ---------- */
 .pay-main{padding:130px 0 110px}
